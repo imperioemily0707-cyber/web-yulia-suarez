@@ -18,17 +18,17 @@
 /* Layout: web oficial de artista, «Primavera clara» — fondo marfil, texto grafito, acento lila y detalles salvia; titulares Manrope 800 en mayúscula. Tarjetas blancas planas; gris clarito y gris ratón solo en precios, formulario y huecos de foto/video. */
 :root{
   color-scheme: light;
-  --bg:#F4F1EC;        /* marfil */
-  --card:#F0EBE1;
+  --bg:#F0EBE1;        /* marfil */
+  --card:#EAE7E1;
   --card2:#C2BEB4;
   --line:rgba(100,101,95,.32);
   --line2:rgba(100,101,95,.52);
   --tx:#2B2B29;        /* grafito */
-  --tx2:#464744;
+  --tx2:#6E6A6F;
   --lime:#B79BC4;      /* lila: rellenos y bordes */
   --acc:#5C4070;       /* lila profundo: texto de acento */
   --glow:183,155,196;  /* lila en RGB para luces y brillos */
-  --clay:#B89B74;      /* ocre cuero: botón «Ver fechas libres» */
+  --clay:#7D9B8A;      /* ocre cuero: botón «Ver fechas libres» */
   --caramel:#8F5426;   /* carmelita oscuro y vivo: etiqueta «El más pedido» */
   --gold:linear-gradient(100deg,#66503F 0%,#8F5426 20%,#B89B74 34%,#E6CAAE 40%,#F0EBE1 44%,#FFFFFF 46%,#F0EBE1 48%,#E6CAAE 52%,#B89B74 58%,#8F5426 76%,#66503F 100%);
   --orange:#66503F;    /* caramelo */
@@ -82,12 +82,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .btn:hover .arr{transform:translate(3px,-3px)}
 
 /* ---------- cabecera ---------- */
-.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:rgba(240,235,225,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--berenjena);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
   margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:12px max(16px,env(safe-area-inset-left,0px))}
 .bar-in{max-width:1160px;margin:0 auto;display:flex;align-items:center;gap:14px 20px;justify-content:space-between;flex-wrap:wrap}
-.logo{font-weight:800;font-size:clamp(22px,2.4vw,27px);letter-spacing:-.03em;text-transform:uppercase;text-decoration:none;color:#2B2B29;
-  text-shadow:0 1px 0 rgba(255,255,255,.6),0 6px 16px rgba(43,43,41,.18)}
-.logo b{color:#2B2B29;font-weight:800}
+.logo{font-weight:800;font-size:clamp(22px,2.4vw,27px);letter-spacing:-.03em;text-transform:uppercase;text-decoration:none;color:#F0EBE1;
+  text-shadow:none}
+.logo b{color:var(--lavanda);font-weight:800}
 .nav{display:flex;flex-wrap:wrap;gap:2px}
 .nav a{position:relative;overflow:hidden;isolation:isolate;display:inline-block;color:var(--tx);background:#ECE7DF;margin:0 2px;text-decoration:none;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;padding:7px 11px;border-radius:999px;transition:transform .35s cubic-bezier(.2,.8,.2,1.3),background-color .3s,color .3s,box-shadow .3s}
 @media (hover:hover) and (pointer:fine){.nav a:hover{transform:translateY(-2px);background:var(--lime);color:var(--lime-ink);box-shadow:0 0 22px rgba(var(--glow),.35)}}
@@ -314,8 +314,8 @@ h1 .l .ch,#eventos h2 .l .ch{background-position:calc(var(--x,0px) * -1) 0}
 h1.wave .l .ch,h1.wave .l .ch,#eventos h2.wave .l .ch{animation:rise .7s cubic-bezier(.2,.8,.2,1.3) both,gold 2.6s cubic-bezier(.45,.05,.55,.95) infinite,bob 2.8s ease-in-out infinite;animation-delay:calc(var(--i) * 28ms),0s,calc(var(--i) * 70ms)}
 h1 .l .ch.on,#eventos h2 .l .ch.on{color:transparent;filter:brightness(1.15) drop-shadow(0 6px 14px rgba(200,105,63,.55))}
 .badge{background:linear-gradient(180deg,#8F5426,var(--orange))!important;color:#FFFFFF!important;border:1px solid #625849;box-shadow:0 0 0 3px rgba(102,80,63,.2),0 0 18px rgba(102,80,63,.45),0 4px 12px -4px rgba(184,155,116,.6)}
-.btn-deep{background:linear-gradient(180deg,#8F5426,var(--orange));border-color:#625849;color:#FFFFFF}
-@media (hover:hover) and (pointer:fine){.btn-deep:hover{color:#FFFFFF!important;border-color:#464744;
+.btn-deep{background:var(--champan);border-color:var(--champan);color:var(--berenjena)}
+@media (hover:hover) and (pointer:fine){.btn-deep:hover{color:var(--berenjena)!important;border-color:var(--champan);
   box-shadow:0 0 0 5px rgba(102,80,63,.2),0 0 34px 2px rgba(102,80,63,.5),0 20px 34px -14px rgba(43,43,41,.35)}}
 
 /* en Eventos, «para tu noche» con el mismo color pero sin el brillo que pasa */
@@ -435,7 +435,7 @@ form.book.ping{animation:ping .9s ease-out 2,float 6s ease-in-out infinite}
 /* «de tu noche» y «para tu noche»: un solo caramelo, sin brillo ni sombra detrás */
 h1 .l .ch,h1 .l:not(:has(.ch)),.hero.has-media h1 .l .ch,.hero.has-media h1 .l:not(:has(.ch)),
 #eventos h2 .l .ch,#eventos h2 .l:not(:has(.ch)),#eventos h2 .ch.on{background-image:linear-gradient(#66503F,#66503F)!important;filter:none!important}
-.hero.has-media h1 .l .ch,.hero.has-media h1 .l:not(:has(.ch)){background-image:linear-gradient(#E6CAAE,#E6CAAE)!important}
+.hero.has-media h1 .l .ch,.hero.has-media h1 .l:not(:has(.ch)){background-image:none!important;color:var(--champan)!important}
 h1 .l .ch.on,#eventos h2 .l .ch.on{filter:none!important}
 
 /* «escenario»: texto liso, sin sombra, sin brillo y sin movimiento */
@@ -451,7 +451,7 @@ h1 .l .ch.on,#eventos h2 .l .ch.on{filter:none!important}
 /* «Reservar»: sin botón, solo la palabra con la onda iluminada detrás */
 .book-word{display:inline-flex;align-items:center;justify-content:center;font:800 13px/1 var(--display);letter-spacing:.16em;text-transform:uppercase;
   color:#6E4F83;text-decoration:none;padding:14px 16px;cursor:pointer;transition:color .3s,transform .35s cubic-bezier(.2,.8,.2,1.3)}
-.bar .book-word{--eqc:#D7C3E3;--eqs:22px}
+.bar .book-word{--eqc:var(--lavanda);--eqs:22px;color:var(--lavanda)}
 @media (hover:hover) and (pointer:fine){.book-word:hover{color:var(--acc);transform:translateY(-2px)}.book-word:hover .eq i{opacity:1;animation-duration:1.3s}}
 .book-word:active{transform:translateY(1px) scale(.96)}
 .prow .book-word{color:var(--acc);--eqs:18px}
@@ -533,12 +533,12 @@ h1 .l,h2 .l{font-style:italic;font-weight:600}
 section{background:none!important;padding-block:clamp(72px,10vw,128px)}
 .wrap{max-width:1180px}
 /* menú: texto fino en vez de píldoras moradas */
-.nav a{background:none!important;border:0!important;box-shadow:none!important;color:var(--tx)!important;font:600 12px/1 var(--display)!important;letter-spacing:.14em;padding:8px 10px!important;margin:0!important;transform:none!important}
+.nav a{background:none!important;border:0!important;box-shadow:none!important;color:#F0EBE1!important;font:600 12px/1 var(--display)!important;letter-spacing:.14em;padding:8px 10px!important;margin:0!important;transform:none!important}
 .nav a::after{content:"";position:absolute;left:10px;right:calc(100% - 10px);bottom:2px;height:1px;background:currentColor;transform:none!important;inset:auto;transition:right .3s ease}
-@media (hover:hover) and (pointer:fine){.nav a:hover{color:#5C4070!important}.nav a:hover::after{right:10px}}
+@media (hover:hover) and (pointer:fine){.nav a:hover{color:var(--lavanda)!important}.nav a:hover::after{right:10px}}
 .lang,.chip{background:transparent}
-.lang{border-color:var(--line2)}
-.chip[aria-pressed="true"]{background:#464744;color:#F0EBE1}
+.lang{border-color:var(--lavanda)}
+.chip[aria-pressed="true"]{background:var(--lavanda);color:var(--berenjena)}
 /* títulos quietos: las letras ya no saltan ni cambian de color */
 .ch{transform:none!important;transition:none!important}
 .ch.on{color:inherit!important;filter:none!important}
@@ -640,7 +640,7 @@ footer{border-top:1px solid var(--line2);margin-top:20px}
    un brillo de película arriba y las letras con la sombra lila suave, como las pistas del estudio. Nada más cambia. ===== */
 :root{--ny-sombra:78,62,118;--ny-brillo:linear-gradient(180deg,rgba(255,255,255,.55) 0%,rgba(255,255,255,.12) 34%,rgba(255,255,255,0) 60%)}
 #empezar .path:not(.top),#eventos .fmt:not(.top),.rep div,#opiniones .q:not(.top),.steps div{
-  background:var(--ny-brillo),color-mix(in srgb,var(--lime) 10%,rgba(255,255,255,.34))!important;
+  background:var(--ny-brillo),color-mix(in srgb,var(--lime) 10%,rgba(234,231,225,.68))!important;
   border-color:color-mix(in srgb,var(--lime) 62%,transparent)!important;
   -webkit-backdrop-filter:blur(8px) saturate(1.08);backdrop-filter:blur(8px) saturate(1.08);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 22px 40px -30px rgba(var(--ny-sombra),.55)}
@@ -670,6 +670,22 @@ h1 .l,h1 .l *,h2 .l,h2 .l *,.steps-word,.steps-word *{text-shadow:none!important
 }
 .occ,.path .tag,.fmt .tag,.fmt .badge,.steps .num,.sense{letter-spacing:.12em!important}
 .path h3,.fmt h3{overflow-wrap:anywhere}
+
+/* Paleta de Emilio: encabezado berenjena y botones de un solo color. */
+:root{--berenjena:#2D1B36;--lavanda:#B39CD0;--champan:#C5A880}
+.bar .chip:not([aria-pressed="true"]){color:#F0EBE1}
+.bar a:focus-visible,.bar button:focus-visible{outline-color:var(--lavanda)}
+.bar .book-word:hover{color:#F0EBE1}
+.btn-fechas,.btn-fechas:hover,.btn-fechas:active{
+  background:var(--clay);border-color:var(--clay);color:var(--berenjena)!important;
+}
+.btn-deep::after{display:none}
+.ticker-in .ticker-privado{
+  color:var(--tx);-webkit-text-stroke:0;font-family:var(--display)!important;
+  font-style:normal;font-weight:700;letter-spacing:.04em;
+}
+.occ.occ-corporativo{font-family:var(--display)!important;letter-spacing:.08em!important}
+#empezar .path:not(.top) p,#empezar .path:not(.top) .tag,.rep p,.steps p{color:#64655F!important}
 </style>
 
 <div class="bar"><div class="bar-in">
@@ -707,8 +723,8 @@ h1 .l,h1 .l *,h2 .l,h2 .l *,.steps-word,.steps-word *{text-shadow:none!important
   <span>Живой вокал</span><span>Гала <i>·</i> Свадьбы</span><span>Латино</span><span>Баллады</span><span>Корпоративы</span><span>Уроки вокала</span>
 </div></div>
 <div class="ticker es" aria-hidden="true"><div class="ticker-in">
-  <span>Voz en vivo</span><span>Galas <i>·</i> Bodas</span><span>Latino</span><span>Baladas</span><span>Empresas</span><span>Clases de canto</span>
-  <span>Voz en vivo</span><span>Galas <i>·</i> Bodas</span><span>Latino</span><span>Baladas</span><span>Empresas</span><span>Clases de canto</span>
+  <span>Voz en vivo</span><span>Galas <i>·</i> Bodas</span><span>Latino</span><span>Baladas</span><span class="ticker-privado">Fiestas privadas</span><span>Clases de canto</span>
+  <span>Voz en vivo</span><span>Galas <i>·</i> Bodas</span><span>Latino</span><span>Baladas</span><span class="ticker-privado">Fiestas privadas</span><span>Clases de canto</span>
 </div></div>
 
 <div class="wrap">
@@ -747,7 +763,7 @@ h1 .l,h1 .l *,h2 .l,h2 .l *,.steps-word,.steps-word *{text-shadow:none!important
       <span class="eyebrow"><span class="ru">Мероприятия</span><span class="es">Eventos</span></span>
       <h2><span class="ru">Формат <span class="l">под ваш вечер</span></span><span class="es">Un formato <span class="l">para tu noche</span></span></h2>
     </div>
-    <div class="occasions"><button type="button" class="occ" aria-pressed="false"><span class="ru">Гала-ужин</span><span class="es">Gala</span></button><button type="button" class="occ" aria-pressed="false"><span class="ru">Свадьба</span><span class="es">Boda</span></button><button type="button" class="occ" aria-pressed="false"><span class="ru">Корпоратив</span><span class="es">Empresa</span></button><button type="button" class="occ" aria-pressed="false"><span class="ru">Частный вечер</span><span class="es">Fiesta privada</span></button><button type="button" class="occ" aria-pressed="false"><span class="ru">Ресторан</span><span class="es">Restaurante</span></button></div>
+    <div class="occasions"><button type="button" class="occ" aria-pressed="false"><span class="ru">Гала-ужин</span><span class="es">Gala</span></button><button type="button" class="occ" aria-pressed="false"><span class="ru">Свадьба</span><span class="es">Boda</span></button><button type="button" class="occ occ-corporativo" aria-pressed="false"><span class="ru">Корпоратив</span><span class="es">Corporativo</span></button><button type="button" class="occ" aria-pressed="false"><span class="ru">Частный вечер</span><span class="es">Fiesta privada</span></button><button type="button" class="occ" aria-pressed="false"><span class="ru">Ресторан</span><span class="es">Restaurante</span></button></div>
   </div>
   <div class="formats">
     <div class="fmt"><div class="orbit" aria-hidden="true"><svg viewBox="0 0 120 120"><ellipse cx="30" cy="94" rx="13" ry="9" transform="rotate(-22 30 94)"/><ellipse cx="84" cy="82" rx="13" ry="9" transform="rotate(-22 84 82)"/><path d="M42 89V24M96 77V12"/><path d="M42 24L96 12v11L42 35z"/></svg></div><span class="tag"><span class="ru">Формат 1</span><span class="es">Formato 1</span></span><h3><span class="ru">Соло</span><span class="es">Sola</span></h3><ul><li><span class="ru">Живой вокал под минус</span><span class="es">Voz en vivo con pistas</span></li><li><span class="ru">2–3 сета по 40 минут</span><span class="es">2–3 sets de 40 minutos</span></li><li><span class="ru">Свой микрофон</span><span class="es">Micrófono propio</span></li></ul><div class="price"><span class="ru">по запросу</span><span class="es">a consultar</span> <small><span class="ru">зависит от даты и площадки</span><span class="es">según fecha y lugar</span></small></div></div>
@@ -759,7 +775,7 @@ h1 .l,h1 .l *,h2 .l,h2 .l *,.steps-word,.steps-word *{text-shadow:none!important
     <div><b><span class="ru">Гримёрка</span><span class="es">Camerino</span></b><span class="ru">Отдельное помещение с зеркалом.</span><span class="es">Sala aparte con espejo.</span></div>
     <div><b><span class="ru">Бронирование</span><span class="es">Reserva</span></b><span class="ru">Предоплата фиксирует дату.</span><span class="es">Un adelanto fija la fecha.</span></div>
   </div>
-  <div class="cta"><a class="btn btn-deep" href="#contacto"><span class="ru">Узнать свободные даты</span><span class="es">Ver fechas libres</span> <span class="arr">↗</span></a></div>
+  <div class="cta"><a class="btn btn-deep btn-fechas" href="#contacto"><span class="ru">Узнать свободные даты</span><span class="es">Ver fechas libres</span> <span class="arr">↗</span></a></div>
 </section>
 
 <section id="clases">
