@@ -82,12 +82,12 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .btn:hover .arr{transform:translate(3px,-3px)}
 
 /* ---------- cabecera ---------- */
-.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--berenjena);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:rgba(240,235,225,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
   margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:12px max(16px,env(safe-area-inset-left,0px))}
 .bar-in{max-width:1160px;margin:0 auto;display:flex;align-items:center;gap:14px 20px;justify-content:space-between;flex-wrap:wrap}
-.logo{font-weight:800;font-size:clamp(22px,2.4vw,27px);letter-spacing:-.03em;text-transform:uppercase;text-decoration:none;color:#F0EBE1;
-  text-shadow:none}
-.logo b{color:var(--lavanda);font-weight:800}
+.logo{font-weight:800;font-size:clamp(22px,2.4vw,27px);letter-spacing:-.03em;text-transform:uppercase;text-decoration:none;color:#2B2B29;
+  text-shadow:0 1px 0 rgba(255,255,255,.6),0 6px 16px rgba(43,43,41,.18)}
+.logo b{color:#2B2B29;font-weight:800}
 .nav{display:flex;flex-wrap:wrap;gap:2px}
 .nav a{position:relative;overflow:hidden;isolation:isolate;display:inline-block;color:var(--tx);background:#ECE7DF;margin:0 2px;text-decoration:none;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;padding:7px 11px;border-radius:999px;transition:transform .35s cubic-bezier(.2,.8,.2,1.3),background-color .3s,color .3s,box-shadow .3s}
 @media (hover:hover) and (pointer:fine){.nav a:hover{transform:translateY(-2px);background:var(--lime);color:var(--lime-ink);box-shadow:0 0 22px rgba(var(--glow),.35)}}
@@ -451,7 +451,7 @@ h1 .l .ch.on,#eventos h2 .l .ch.on{filter:none!important}
 /* «Reservar»: sin botón, solo la palabra con la onda iluminada detrás */
 .book-word{display:inline-flex;align-items:center;justify-content:center;font:800 13px/1 var(--display);letter-spacing:.16em;text-transform:uppercase;
   color:#6E4F83;text-decoration:none;padding:14px 16px;cursor:pointer;transition:color .3s,transform .35s cubic-bezier(.2,.8,.2,1.3)}
-.bar .book-word{--eqc:var(--lavanda);--eqs:22px;color:var(--lavanda)}
+.bar .book-word{--eqc:#D7C3E3;--eqs:22px}
 @media (hover:hover) and (pointer:fine){.book-word:hover{color:var(--acc);transform:translateY(-2px)}.book-word:hover .eq i{opacity:1;animation-duration:1.3s}}
 .book-word:active{transform:translateY(1px) scale(.96)}
 .prow .book-word{color:var(--acc);--eqs:18px}
@@ -533,12 +533,12 @@ h1 .l,h2 .l{font-style:italic;font-weight:600}
 section{background:none!important;padding-block:clamp(72px,10vw,128px)}
 .wrap{max-width:1180px}
 /* menú: texto fino en vez de píldoras moradas */
-.nav a{background:none!important;border:0!important;box-shadow:none!important;color:#F0EBE1!important;font:600 12px/1 var(--display)!important;letter-spacing:.14em;padding:8px 10px!important;margin:0!important;transform:none!important}
+.nav a{background:none!important;border:0!important;box-shadow:none!important;color:var(--tx)!important;font:600 12px/1 var(--display)!important;letter-spacing:.14em;padding:8px 10px!important;margin:0!important;transform:none!important}
 .nav a::after{content:"";position:absolute;left:10px;right:calc(100% - 10px);bottom:2px;height:1px;background:currentColor;transform:none!important;inset:auto;transition:right .3s ease}
-@media (hover:hover) and (pointer:fine){.nav a:hover{color:var(--lavanda)!important}.nav a:hover::after{right:10px}}
+@media (hover:hover) and (pointer:fine){.nav a:hover{color:#5C4070!important}.nav a:hover::after{right:10px}}
 .lang,.chip{background:transparent}
-.lang{border-color:var(--lavanda)}
-.chip[aria-pressed="true"]{background:var(--lavanda);color:var(--berenjena)}
+.lang{border-color:var(--line2)}
+.chip[aria-pressed="true"]{background:#464744;color:#F0EBE1}
 /* títulos quietos: las letras ya no saltan ni cambian de color */
 .ch{transform:none!important;transition:none!important}
 .ch.on{color:inherit!important;filter:none!important}
@@ -671,11 +671,8 @@ h1 .l,h1 .l *,h2 .l,h2 .l *,.steps-word,.steps-word *{text-shadow:none!important
 .occ,.path .tag,.fmt .tag,.fmt .badge,.steps .num,.sense{letter-spacing:.12em!important}
 .path h3,.fmt h3{overflow-wrap:anywhere}
 
-/* Paleta de Emilio: encabezado berenjena y botones de un solo color. */
+/* Paleta de Emilio: botones de un solo color. */
 :root{--berenjena:#2D1B36;--lavanda:#B39CD0;--champan:#C5A880}
-.bar .chip:not([aria-pressed="true"]){color:#F0EBE1}
-.bar a:focus-visible,.bar button:focus-visible{outline-color:var(--lavanda)}
-.bar .book-word:hover{color:#F0EBE1}
 .btn-fechas,.btn-fechas:hover,.btn-fechas:active{
   background:var(--clay);border-color:var(--clay);color:var(--berenjena)!important;
 }
