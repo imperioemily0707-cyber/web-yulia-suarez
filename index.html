@@ -371,9 +371,9 @@ h1 .l .ch,h1 .l:not(:has(.ch)){filter:drop-shadow(0 2px 0 rgba(80,18,34,.35)) dr
 .rep div{transition:transform .45s cubic-bezier(.2,.8,.2,1.3),box-shadow .45s ease,background-color .35s ease,border-color .3s!important;background:linear-gradient(255deg,rgba(150,190,232,.24),rgba(170,205,240,.10) 70%)!important;border-color:rgba(120,175,225,.38)!important;color:var(--tx)!important;--led:31,63,99}
 .rep b{color:#1F3F63!important}
 .rep p{color:#3D5370!important}
-@media (hover:hover) and (pointer:fine){.rep div:hover{border-color:#1F3F63!important;
+@media (hover:hover) and (pointer:fine){.rep div:hover{border-color:var(--acc)!important;
   box-shadow:0 0 0 2px #1F3F63,0 0 0 6px rgba(31,63,99,.25),0 0 40px 6px rgba(31,63,99,.55),0 22px 36px -12px rgba(31,63,99,.55)!important}}
-.rep div:active{box-shadow:0 0 0 5px rgba(31,63,99,.22),0 0 30px rgba(31,63,99,.5)!important}
+.rep div:active{box-shadow:0 0 0 5px rgba(var(--glow),.22),0 0 30px rgba(var(--glow),.5)!important}
 
 /* menú de arriba y «Reservar»: como «Ver fechas libres» pero en morado */
 .nav a,.bar .btn-lime{background:linear-gradient(180deg,#6E4F83,#5C4070)!important;color:#FFFFFF!important;border:1px solid #6E4F83!important;
@@ -393,7 +393,7 @@ h1 .l .ch,h1 .l:not(:has(.ch)){filter:drop-shadow(0 2px 0 rgba(80,18,34,.35)) dr
 
 /* cada sección con su color y su sensación */
 section{background:radial-gradient(70% 55% at 88% 0%,rgba(var(--glow),.22),transparent 70%)}
-#artista{--lime:#7FA6D1;--acc:#1F3F63;--glow:52,99,148}       /* azul profundo: emoción; contrasta con el naranja y casa con el lila */
+#artista{--acc:#145A81;--lime:var(--acc);--glow:20,90,129} /* Océano Hondo · Paleta de Dios 40 */
 #eventos{--lime:#B89B74;--acc:#66503F;--glow:102,80,63}      /* naranja: fiesta y acción */
 #clases{--lime:#B79BC4;--acc:#5C4070;--glow:183,155,196}      /* morado: la marca de Yulia */
 #fotos{--lime:#B79BC4;--acc:#5C4070;--glow:183,155,196}       /* morado vino */
@@ -551,8 +551,8 @@ h1.wave .ch,h2.wave .ch{animation:none!important}
 .path,.fmt,.rep,.prices,.q,#opiniones .q{border-radius:18px!important}
 .rep{background:transparent!important;border:1px solid var(--line2)!important;backdrop-filter:none}
 .rep div{background:transparent!important;border-color:var(--line2)!important}
-.rep b{color:var(--tx)!important}.rep p{color:var(--tx2)!important}
-@media (hover:hover) and (pointer:fine){.rep div:hover{background:rgba(150,190,232,.14)!important;box-shadow:inset 0 0 0 1px #1F3F63!important;transform:none!important}}
+.rep b{color:var(--acc)!important}.rep p{color:var(--tx2)!important}
+@media (hover:hover) and (pointer:fine){.rep div:hover{background:rgba(var(--glow),.14)!important;box-shadow:inset 0 0 0 1px var(--acc)!important;transform:none!important}}
 /* precios como agenda: filas con líneas, sin bloque gris */
 .prices{background:transparent!important;border-top:1px solid var(--tx);border-radius:0!important;padding:0}
 .prow{border-radius:0!important;border-bottom:1px solid var(--line2)!important;padding:24px 4px}
