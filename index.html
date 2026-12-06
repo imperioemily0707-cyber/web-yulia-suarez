@@ -394,7 +394,7 @@ h1 .l .ch,h1 .l:not(:has(.ch)){filter:drop-shadow(0 2px 0 rgba(80,18,34,.35)) dr
 /* cada sección con su color y su sensación */
 section{background:radial-gradient(70% 55% at 88% 0%,rgba(var(--glow),.22),transparent 70%)}
 #artista{--acc:#145A81;--lime:var(--acc);--glow:20,90,129} /* Océano Hondo · Paleta de Dios 40 */
-#eventos{--lime:#B89B74;--acc:#66503F;--glow:102,80,63}      /* naranja: fiesta y acción */
+#eventos{--lime:#B89B74;--acc:#66503F;--glow:102,80,63;--salvia-nylon:#A9C2B6;--verde-dj:#2F6254}      /* naranja: fiesta y acción */
 #clases{--lime:#B79BC4;--acc:#5C4070;--glow:183,155,196}      /* morado: la marca de Yulia */
 #fotos{--lime:#B79BC4;--acc:#5C4070;--glow:183,155,196}       /* morado vino */
 #opiniones{--lime:#7FA6D1;--acc:#1F3F63;--glow:45,91,138}     /* azul: confianza */
@@ -432,11 +432,12 @@ section{position:relative}
 @keyframes ping{0%{box-shadow:0 0 0 0 rgba(183,155,196,.7)}100%{box-shadow:0 0 0 22px rgba(183,155,196,0)}}
 form.book.ping{animation:ping .9s ease-out 2,float 6s ease-in-out infinite}
 
-/* «de tu noche» y «para tu noche»: un solo caramelo, sin brillo ni sombra detrás */
+/* Acentos de portada y Eventos: color plano sin brillo ni sombra. */
 h1 .l .ch,h1 .l:not(:has(.ch)),.hero.has-media h1 .l .ch,.hero.has-media h1 .l:not(:has(.ch)),
 #eventos h2 .l .ch,#eventos h2 .l:not(:has(.ch)),#eventos h2 .ch.on{background-image:linear-gradient(#66503F,#66503F)!important;filter:none!important}
 .hero.has-media h1 .l .ch,.hero.has-media h1 .l:not(:has(.ch)){background-image:none!important;color:var(--champan)!important}
 h1 .l .ch.on,#eventos h2 .l .ch.on{filter:none!important}
+#eventos h2 .l,#eventos h2 .l .ch{background-image:none!important;color:var(--verde-dj)!important}
 
 /* «escenario»: texto liso, sin sombra, sin brillo y sin movimiento */
 #fotos h2 .l .ch,#fotos h2 .l:not(:has(.ch)){background-image:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;
@@ -472,7 +473,7 @@ h2 .l.wv{display:inline-block;--eqs:.95em}
 .orbit{position:absolute!important;z-index:0!important;width:260px;height:260px;border:1px solid rgba(var(--glow),.32);border-radius:50%;right:-90px;top:-80px;pointer-events:none;
   transition:transform .6s cubic-bezier(.2,.7,.1,1),border-color .6s}
 #eventos .fmt:hover .orbit,#eventos .fmt:active .orbit{transform:scale(1.22) rotate(22deg);border-color:rgba(var(--glow),.75)}
-#eventos .fmt.top{background:#2F6254!important;border-color:#2F6254!important;color:#FFFFFF;--led:43,43,41}
+#eventos .fmt.top{background:var(--verde-dj)!important;border-color:var(--verde-dj)!important;color:#FFFFFF;--led:43,43,41}
 #eventos .fmt.top h3,#eventos .fmt.top .price{color:#FFFFFF}
 #eventos .fmt.top ul,#eventos .fmt.top .price small{color:rgba(255,255,255,.82)}
 #eventos .fmt.top li::before{color:#F0EBE1}
@@ -656,7 +657,18 @@ h1 .l,h1 .l *,h2 .l,h2 .l *,.steps-word,.steps-word *{text-shadow:none!important
 /* Cartografía de Silencio Studio y tintes translúcidos de la referencia nylon. */
 :root{--cartografia:"JetBrains Mono Cartografía",var(--mono)}
 #empezar .path:not(.top):not(:hover){background:color-mix(in srgb,#D7C3E3 16%,transparent)!important}
-#eventos .fmt:not(.top):not(:hover){background:color-mix(in srgb,var(--lime) 10%,transparent)!important}
+#eventos .fmt:not(.top){
+  --led:47,98,84;
+  background:var(--ny-brillo),color-mix(in srgb,var(--salvia-nylon) 24%,transparent)!important;
+  border-color:color-mix(in srgb,var(--verde-dj) 36%,transparent)!important;
+}
+#eventos .fmt:not(.top):hover,#eventos .fmt:not(.top):active{
+  background:var(--ny-brillo),color-mix(in srgb,var(--salvia-nylon) 34%,transparent)!important;
+}
+#eventos .fmt:not(.top) .orbit{color:color-mix(in srgb,var(--verde-dj) 34%,transparent)}
+#eventos .fmt:not(.top):hover .orbit,#eventos .fmt:not(.top):active .orbit{
+  color:color-mix(in srgb,var(--verde-dj) 64%,transparent)
+}
 .rep div:not(:hover),#opiniones .q:not(.top):not(:hover){background:color-mix(in srgb,var(--lime) 8%,transparent)!important}
 .steps div{background:color-mix(in srgb,#D7C3E3 12%,#F0EBE1)}
 #empezar .path.top .eq-mini i{background:#A587B8;box-shadow:0 0 8px rgba(183,155,196,.6)}
