@@ -1,0 +1,84 @@
+/* Mantener la paleta y las tipografías de la web de Yulia. */
+.ir-danza{color:inherit;text-underline-offset:.25em}
+#danza{
+  scroll-margin-top:var(--alto-barra,60px);
+  position:relative; isolation:isolate; display:grid; overflow:hidden;
+  margin-left:calc(-1 * max(16px,env(safe-area-inset-left,0px)));
+  margin-right:calc(-1 * max(16px,env(safe-area-inset-right,0px)));
+  min-height:clamp(490px,80svh,900px); padding:0; border:0;
+  background:#0B1118; color:var(--bg)
+}
+#velos,#piano{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;pointer-events:none}
+#danza::after,#clases::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+#danza::after{background:linear-gradient(90deg,rgba(11,17,24,.88),rgba(11,17,24,.46) 35%,rgba(11,17,24,.08) 72%),linear-gradient(0deg,rgba(11,17,24,.88),transparent 40%)}
+.escena-interior{
+  width:min(1180px,100% - 64px);margin:auto;min-width:0;
+  padding:76px 0;display:grid;align-content:center
+}
+#danza .eyebrow{color:var(--bg);margin-bottom:26px}
+#danza h2{color:var(--bg);font-size:clamp(3rem,6.6vw,7rem);text-shadow:none!important}
+#danza h2 em{color:var(--champan)}
+#danza .cta{margin-top:36px;display:flex;gap:12px;flex-wrap:wrap}
+#danza .btn{cursor:pointer}
+.control-fondo,.redondo{
+  display:grid;place-items:center;cursor:pointer;border:1px solid currentColor;
+  background:rgba(18,16,14,.42);color:var(--bg);border-radius:50%;
+  font:400 22px/1 var(--display);width:46px;height:46px;padding:0
+}
+.control-fondo{position:absolute;right:max(22px,calc((100% - 1180px)/2));bottom:26px;font-size:17px}
+.control-fondo:hover,.redondo:hover{background:var(--bg);color:var(--tx)}
+@media(prefers-reduced-motion:no-preference){
+  #danza.en-pantalla .escena-texto{animation:entradaSuave 850ms ease-out both}
+  @keyframes entradaSuave{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  #danza h2 .ch{transform:none!important;animation:none!important}
+}
+#fotos .catalogo{width:100%;max-width:1180px;gap:clamp(10px,1.4vw,20px)}
+@media(min-width:641px){#fotos .catalogo{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1000px){#fotos .catalogo{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#fotos .retrato{display:block;color:inherit;font:inherit;text-align:start;padding:0;border:0;background:none;cursor:zoom-in;min-width:0}
+#fotos .pie{display:flex;gap:12px;align-items:center;font:700 clamp(16px,1.7vw,23px)/1.2 var(--serif);padding:16px 2px}
+#fotos .pie .tag{color:var(--acc)}
+#fotos .pie span:last-child{margin-left:auto;color:var(--acc)}
+#fotos .retrato:hover .pie{color:var(--acc)}
+#visor{
+  padding:0;border:none;color:var(--bg);background:transparent;
+  width:min(1080px,96vw);max-width:100%;max-height:100dvh;overflow:auto
+}
+#visor::backdrop{background:rgba(18,16,14,.96)}
+body:has(#visor[open]){overflow:hidden}
+.visor-marco{display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:96vh;height:96dvh;gap:10px;padding:6px 12px}
+.visor-barra,.visor-pie{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.visor-pie{text-align:center;min-height:64px;font:600 clamp(16px,2vw,22px)/1.25 var(--serif)}
+.visor-pie .redondo{flex-shrink:0}
+#visor .tag{color:var(--bg);line-height:1.55}
+.visor-imagen{min-height:0;display:grid;place-items:center;grid-template-rows:100%}
+.visor-imagen img,.visor-imagen video{width:100%;height:100%;object-fit:contain;touch-action:pan-y}
+@media(max-width:740px){
+  #danza{min-height:clamp(500px,100svh - var(--alto-barra,60px),920px)}
+  #velos{object-position:center 38%}
+  #danza::after{background:linear-gradient(0deg,rgba(18,16,14,.96),rgba(18,16,14,.70) 26%,transparent 60%)}
+  .escena-interior{width:calc(100% - 40px);margin:auto auto 0;padding:72px 0 34px}
+  #danza h2{font-size:clamp(2rem,10vw,4.4rem)}
+  #danza .cta{gap:8px;margin-top:22px}
+  #danza .btn{font-size:14px;padding:14px 17px}
+  #danza .eyebrow{margin-bottom:14px}
+  .control-fondo{top:22px;right:20px;bottom:auto}
+  #visor .visor-marco{padding:6px}
+}
+@media(max-width:380px){#danza .btn{font-size:13px;padding:14px 12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+#danza{min-height:max(510px,100svh - var(--alto-barra,60px))}
+#danza .escena-interior{margin:auto auto 0;padding-bottom:clamp(36px,8svh,96px)}
+#clases{isolation:isolate;margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,(100% - 1148px)/2);background:#0B1118!important;color:#F0EBE1}
+#clases::after{background:linear-gradient(90deg,rgba(11,17,24,.86),rgba(11,17,24,.3) 68%,rgba(11,17,24,.48)),linear-gradient(0deg,rgba(11,17,24,.94),rgba(11,17,24,.68) 42%,transparent 72%)}
+#clases .head-row{min-height:44svh;display:grid;align-content:end;justify-items:start}
+#clases .lede{max-width:48ch}
+#clases :is(h2,.lede,.prow,.price,.prow p,.prow b){color:#F0EBE1!important;text-shadow:none!important}
+#clases :is(.eyebrow,h2 .l,.book-word,.prow.hit b::after){color:#D7C3E3!important}
+#clases .steps{color:#2B2B29}
+#clases .prices{border-top-color:#F0EBE1}
+#clases .prow{border-bottom-color:rgba(240,235,225,.32)!important}
+#clases .control-fondo{top:26px;bottom:auto;z-index:2}
+#piano{object-position:68% center}
+@media(max-width:740px){#clases::after{background:linear-gradient(0deg,rgba(11,17,24,.94),rgba(11,17,24,.76) 74%,rgba(11,17,24,.32))}}

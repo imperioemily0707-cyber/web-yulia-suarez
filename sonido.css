@@ -1,0 +1,5 @@
+#saxo figcaption{display:flex;flex-direction:column;align-items:center;padding-top:10px}
+#saxo .escuchar,#visor .escuchar{font:700 14px/1.2 Manrope,sans-serif;color:#F0EBE1;background:transparent;border:1px solid currentColor;border-radius:999px;min-height:44px;padding:6px 12px;cursor:pointer;transition:background .3s,color .3s;max-width:100%}
+#saxo .escuchar:is(:hover,:focus-visible,[data-activo=true]),#visor .escuchar:is(:hover,:focus-visible,[data-activo=true]){background:#F0BE98;color:#2B2B29}
+#visor .visor-barra .redondo{flex-shrink:0}
+@media(max-width:540px){#visor .visor-barra:has(.escuchar) .tag{display:none}#saxo .escuchar{font-size:12px;padding:5px}}

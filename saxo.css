@@ -1,0 +1,11 @@
+#saxo{padding:clamp(24px,4vw,70px) clamp(16px,3vw,48px);background:#2B2B29;color:#F0EBE1}
+#saxo h2{color:inherit;margin:0 0 .55em}
+#saxo h2 i{color:#F0BE98}
+#saxo .tomas{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(8px,1vw,22px)}
+#saxo figure{margin:0;min-width:0}
+#saxo video{display:block;width:100%;aspect-ratio:9/16;object-fit:contain;background:#2B2B29}
+#saxo figcaption{font:500 12px/2.5 monospace;letter-spacing:.1em;color:#F0BE98;transition:color .35s}
+#saxo figure:hover figcaption{color:white}
+@media(max-width:1050px){#saxo .tomas{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){#saxo .tomas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+body section#saxo{background:#2B2B29!important;scroll-margin-top:80px}#saxo h2{color:#F0EBE1!important;text-shadow:none!important}
