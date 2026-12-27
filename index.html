@@ -692,6 +692,13 @@ h1 .l,h1 .l *,h2 .l,h2 .l *,.steps-word,.steps-word *{text-shadow:none!important
 }
 .occ.occ-corporativo{font-family:var(--display)!important;letter-spacing:.08em!important}
 #empezar .path:not(.top) p,#empezar .path:not(.top) .tag,.rep p,.steps p{color:#64655F!important}
+
+#boda{position:relative;display:grid;grid-template-columns:1.55fr 1fr;align-items:center;gap:clamp(20px,4vw,56px);margin:clamp(28px,5vw,64px) 0}
+#boda video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:20px}
+#boda h3{margin:0;font-size:clamp(28px,3vw,48px);line-height:1.1;color:var(--verde-dj)}
+#boda p{margin:0;line-height:1.55}
+#boda .btn{justify-self:start}
+@media(max-width:820px){#boda{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="escenas.css">
 <link rel="stylesheet" href="pancartas.css">
@@ -773,6 +780,15 @@ h1 .l,h1 .l *,h2 .l,h2 .l *,.steps-word,.steps-word *{text-shadow:none!important
     </div>
     <div class="occasions"><button type="button" class="occ" aria-pressed="false"><span class="ru">Гала-ужин</span><span class="es">Gala</span></button><button type="button" class="occ" aria-pressed="false"><span class="ru">Свадьба</span><span class="es">Boda</span></button><button type="button" class="occ occ-corporativo" aria-pressed="false"><span class="ru">Корпоратив</span><span class="es">Corporativo</span></button><button type="button" class="occ" aria-pressed="false"><span class="ru">Частный вечер</span><span class="es">Fiesta privada</span></button><button type="button" class="occ" aria-pressed="false"><span class="ru">Ресторан</span><span class="es">Restaurante</span></button></div>
   </div>
+  <article id="boda" aria-labelledby="boda-titulo">
+    <video controls playsinline preload="none" width="1920" height="1080" poster="assets/boda/boda.jpg" src="assets/boda/boda.mp4" aria-labelledby="boda-titulo"></video>
+    <div class="head">
+      <span class="eyebrow"><span class="ru">Живой вокал · 00:40</span><span class="es">En directo · 00:40</span></span>
+      <h3 id="boda-titulo"><span class="ru">Дуэт с невестой</span><span class="es">A dúo con la novia</span></h3>
+      <p><span class="ru">Какую песню вы хотели бы услышать на своей свадьбе? Расскажите Юлии о вашем вечере и узнайте, свободна ли дата.</span><span class="es">¿Qué canción te gustaría escuchar en tu boda? Cuéntale a Yulia cómo imaginas ese momento y consulta si tu fecha está libre.</span></p>
+      <a class="btn btn-deep" href="#contacto"><span class="ru">Уточнить дату</span><span class="es">Consultar disponibilidad</span> <span class="arr">↗</span></a>
+    </div>
+  </article>
   <div class="formats">
     <div class="fmt"><div class="orbit" aria-hidden="true"><svg viewBox="0 0 120 120"><ellipse cx="30" cy="94" rx="13" ry="9" transform="rotate(-22 30 94)"/><ellipse cx="84" cy="82" rx="13" ry="9" transform="rotate(-22 84 82)"/><path d="M42 89V24M96 77V12"/><path d="M42 24L96 12v11L42 35z"/></svg></div><span class="tag"><span class="ru">Формат 1</span><span class="es">Formato 1</span></span><span class="orden">01</span><h3><span class="ru">Соло</span><span class="es">Sola</span></h3><ul><li><span class="ru">Живой вокал под минус</span><span class="es">Voz en vivo con pistas</span></li><li><span class="ru">2–3 сета по 40 минут</span><span class="es">2–3 sets de 40 minutos</span></li><li><span class="ru">Свой микрофон</span><span class="es">Micrófono propio</span></li></ul><div class="price"><span class="ru">по запросу</span><span class="es">a consultar</span> <small><span class="ru">зависит от даты и площадки</span><span class="es">según fecha y lugar</span></small></div><a href="#artista" class="abrir-formato mas"><span class="es">Ver repertorio</span><span class="ru">Репертуар</span> ↗</a></div>
     <div class="fmt top"><div class="eq-mini" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="badge"><span class="ru">Чаще всего</span><span class="es">El más pedido</span></span><span class="orden">02</span><h3><span class="ru">С DJ</span><span class="es">Con DJ</span></h3><ul><li><span class="ru">Вокал + DJ-сет между выходами</span><span class="es">Voz + DJ entre actuaciones</span></li><li><span class="ru">3 сета по 40 минут</span><span class="es">3 sets de 40 minutos</span></li><li><span class="ru">Музыка весь вечер</span><span class="es">Música toda la noche</span></li></ul><div class="price"><span class="ru">по запросу</span><span class="es">a consultar</span> <small><span class="ru">зависит от даты и площадки</span><span class="es">según fecha y lugar</span></small></div><a href="#dj" class="dj-ver"><span class="es">Vídeo y fotos</span><span class="ru">Видео и фото</span> ↓</a><a href="#tecnica" class="abrir-formato mas"><span class="es">Ver detalles</span><span class="ru">Подробнее</span> ↗</a></div>
