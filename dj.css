@@ -1,0 +1,17 @@
+#eventos .formats .fmt.top{--foto:url("assets/dj/cabina.jpg")}
+#eventos .dj-ver{font:700 14px Manrope,sans-serif;color:inherit;text-decoration:underline;text-underline-offset:4px;display:inline-block;padding-block:10px}
+body #dj{background:#F0EBE1!important;color:#2B2B29;padding:clamp(24px,4vw,70px) 4vw;scroll-margin-top:var(--barra,85px)}
+#dj h2{margin:0 auto .45em;max-width:1230px}
+#dj h2 i{color:#287D5C}
+#dj .dj-grid{display:grid;grid-template-columns:30fr 70fr;gap:clamp(10px,1.4vw,22px);max-width:1230px;margin:auto}
+#dj .dj-pista{position:relative;min-width:0;background:#2B2B29}
+#dj video{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:contain}
+#dj .dj-sonido{position:absolute;top:12px;left:12px;background:rgba(43,43,41,.76);border:1px solid #F0EBE1;border-radius:999px;color:#F0EBE1;padding:0 16px;min-height:44px;font:700 14px Manrope,sans-serif;transition:background .3s}
+#dj .dj-sonido:is(:hover,:focus-visible){background:#287D5C}
+#dj .dj-fotos{min-width:0}
+#dj img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover}
+#dj .dj-mini{display:flex;gap:10px;margin-top:12px;justify-content:center}
+#dj .dj-mini button{width:24%;border:0;padding:0;opacity:.65;transition:opacity .3s}
+#dj .dj-mini button:is(:hover,[aria-pressed=true],:focus-visible){opacity:1;outline:3px solid #287D5C;outline-offset:2px}
+@media(max-width:700px){#dj .dj-grid{grid-template-columns:100%;max-width:450px}#dj .dj-pista{aspect-ratio:9/16;width:min(100%,40svh);margin:auto}#dj .dj-mini button{width:30%}}
+@media(min-width:701px){#dj .dj-grid{max-width:clamp(620px,108svh,1230px)}}
