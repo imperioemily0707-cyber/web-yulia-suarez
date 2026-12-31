@@ -155,7 +155,7 @@
         item.playsInline = true;
         item.muted = true;
         item.setAttribute('aria-label', leyenda);
-        item.src = 'assets/danza/clip-' + numero(indice+1) + '.mp4';
+        item.src = 'assets/danza/clip-' + numero(indice+1) + '.mp4?v=20261231';
       } else {
         item.alt = leyenda;
         item.src = 'assets/danza/foto-' + numero(indice+1) + '.jpg';

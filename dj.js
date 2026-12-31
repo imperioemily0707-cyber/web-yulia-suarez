@@ -25,10 +25,7 @@
    v.muted=false;if(!v.volume)v.volume=1;
    try{await v.play()}catch{actualizar()}
  };
- document.addEventListener('play',e=>{
-   if(e.target===v)document.querySelectorAll('#saxo video,#visor video').forEach(x=>x.pause());
-   else if(e.target.matches?.('#saxo video,#visor video'))v.pause();
- },true);
+ // sonido.js coordina también los controles nativos y el vídeo de boda.
  new IntersectionObserver(([e])=>{
    if(!e.isIntersecting){v.pause();v.muted=true}
    else if(v.muted&&!matchMedia('(prefers-reduced-motion:reduce)').matches)v.play().catch(()=>{});

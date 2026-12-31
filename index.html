@@ -693,7 +693,7 @@ h1 .l,h1 .l *,h2 .l,h2 .l *,.steps-word,.steps-word *{text-shadow:none!important
 .occ.occ-corporativo{font-family:var(--display)!important;letter-spacing:.08em!important}
 #empezar .path:not(.top) p,#empezar .path:not(.top) .tag,.rep p,.steps p{color:#64655F!important}
 
-#boda{position:relative;display:grid;grid-template-columns:1.55fr 1fr;align-items:center;gap:clamp(20px,4vw,56px);margin:clamp(28px,5vw,64px) 0}
+#boda{scroll-margin-top:calc(var(--barra,80px) + 18px);position:relative;display:grid;grid-template-columns:1.55fr 1fr;align-items:center;gap:clamp(20px,4vw,56px);margin:clamp(28px,5vw,64px) 0}
 #boda video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:20px}
 #boda h3{margin:0;font-size:clamp(28px,3vw,48px);line-height:1.1;color:var(--verde-dj)}
 #boda p{margin:0;line-height:1.55}
@@ -703,7 +703,7 @@ h1 .l,h1 .l *,h2 .l,h2 .l *,.steps-word,.steps-word *{text-shadow:none!important
 <link rel="stylesheet" href="escenas.css">
 <link rel="stylesheet" href="pancartas.css">
 <link rel="stylesheet" href="transparencias.css">
-<link rel="stylesheet" href="fabrica.css"><link rel="stylesheet" href="saxo.css"><link rel="stylesheet" href="sonido.css"><link rel="stylesheet" href="dj.css"><script defer src="dj.js"></script><script defer src="sonido.js"></script>
+<link rel="stylesheet" href="fabrica.css"><link rel="stylesheet" href="saxo.css"><link rel="stylesheet" href="sonido.css"><link rel="stylesheet" href="dj.css"><script defer src="dj.js?v=20261231"></script><script defer src="sonido.js?v=20261231"></script>
 <link rel="stylesheet" href="assets/fuentes/tipos.css">
 <style>
 :root{--titular:"Playfair Display",var(--serif)}
@@ -712,8 +712,21 @@ h1 .l,h1 .l *,h2 .l,h2 .l *,.steps-word,.steps-word *{text-shadow:none!important
 #top h1 .l,section:not(#contacto) h2 :is(.l,em){font-weight:600;font-style:italic;letter-spacing:-.024em!important}
 @media(max-width:860px){#top .hero-in h1{font-size:clamp(37px,11vw,82px)}}
 @media(max-width:540px){#top #hero-media>img.media{object-position:24% top}}</style>
-<script defer src="fabrica.js"></script>
+<script defer src="fabrica.js?v=20261231"></script>
 <script defer src="pancartas.js"></script>
+<body data-l="ru">
+<script>
+(() => {
+  let idioma = /^es(?:-|$)/i.test(navigator.language) ? "es" : "ru";
+  try {
+    // Antes se guardaba «es» incluso sin intervención del visitante.
+    const elegido = localStorage.getItem("jp-language-choice");
+    if (elegido === "ru" || elegido === "es") idioma = elegido;
+    else if (localStorage.getItem("jp-lang") === "ru") idioma = "ru";
+  } catch {}
+  document.documentElement.lang = document.body.dataset.l = idioma;
+})();
+</script>
 
 <div class="bar"><div class="bar-in">
   <a class="logo" href="#top">YULIA<b>/</b>SUÁREZ</a>
@@ -739,6 +752,7 @@ h1 .l,h1 .l *,h2 .l,h2 .l *,.steps-word,.steps-word *{text-shadow:none!important
     <p class="lede ru">Гала-вечера, свадьбы, корпоративы и частные события. Баллады, танцевальный сет и латинская программа. А ещё — уроки вокала для тех, кто хочет спеть сам.</p>
     <p class="lede es">Galas, bodas, fiestas de empresa y eventos privados. Baladas, set bailable y programa latino. Y también clases de canto para quien quiere cantar él mismo.</p>
     <div class="cta">
+      <a class="btn" href="#boda" id="escuchar-julia"><span aria-hidden="true">▶</span><span class="ru">Послушать Юлию</span><span class="es">Escuchar a Julia</span></a>
       <a class="btn btn-deep" href="#eventos"><span class="ru">Пригласить на событие</span><span class="es">Contratar para un evento</span> <span class="arr">↗</span></a>
       <a class="btn" href="#clases"><span class="ru">Записаться на урок</span><span class="es">Reservar una clase</span></a>
     </div>
@@ -778,7 +792,7 @@ h1 .l,h1 .l *,h2 .l,h2 .l *,.steps-word,.steps-word *{text-shadow:none!important
       <span class="eyebrow"><span class="ru">Мероприятия</span><span class="es">Eventos</span></span>
       <h2><span class="ru">Формат <span class="l">под ваш вечер</span></span><span class="es">Un formato <span class="l">para tu noche</span></span></h2>
     </div>
-    <div class="occasions"><button type="button" class="occ" aria-pressed="false"><span class="ru">Гала-ужин</span><span class="es">Gala</span></button><button type="button" class="occ" aria-pressed="false"><span class="ru">Свадьба</span><span class="es">Boda</span></button><button type="button" class="occ occ-corporativo" aria-pressed="false"><span class="ru">Корпоратив</span><span class="es">Corporativo</span></button><button type="button" class="occ" aria-pressed="false"><span class="ru">Частный вечер</span><span class="es">Fiesta privada</span></button><button type="button" class="occ" aria-pressed="false"><span class="ru">Ресторан</span><span class="es">Restaurante</span></button></div>
+    <div class="occasions"><button type="button" data-occasion="gala" class="occ" aria-pressed="false"><span class="ru">Гала-ужин</span><span class="es">Gala</span></button><button type="button" data-occasion="wedding" class="occ" aria-pressed="false"><span class="ru">Свадьба</span><span class="es">Boda</span></button><button type="button" data-occasion="corporate" class="occ occ-corporativo" aria-pressed="false"><span class="ru">Корпоратив</span><span class="es">Corporativo</span></button><button type="button" data-occasion="private" class="occ" aria-pressed="false"><span class="ru">Частный вечер</span><span class="es">Fiesta privada</span></button><button type="button" data-occasion="restaurant" class="occ" aria-pressed="false"><span class="ru">Ресторан</span><span class="es">Restaurante</span></button></div>
   </div>
   <article id="boda" aria-labelledby="boda-titulo">
     <video controls playsinline preload="none" width="1920" height="1080" poster="assets/boda/boda.jpg" src="assets/boda/boda.mp4" aria-labelledby="boda-titulo"></video>
@@ -786,7 +800,7 @@ h1 .l,h1 .l *,h2 .l,h2 .l *,.steps-word,.steps-word *{text-shadow:none!important
       <span class="eyebrow"><span class="ru">Живой вокал · 00:40</span><span class="es">En directo · 00:40</span></span>
       <h3 id="boda-titulo"><span class="ru">Дуэт с невестой</span><span class="es">A dúo con la novia</span></h3>
       <p><span class="ru">Какую песню вы хотели бы услышать на своей свадьбе? Расскажите Юлии о вашем вечере и узнайте, свободна ли дата.</span><span class="es">¿Qué canción te gustaría escuchar en tu boda? Cuéntale a Yulia cómo imaginas ese momento y consulta si tu fecha está libre.</span></p>
-      <a class="btn btn-deep" href="#contacto"><span class="ru">Уточнить дату</span><span class="es">Consultar disponibilidad</span> <span class="arr">↗</span></a>
+      <a class="btn btn-deep" data-occasion="wedding" href="#contacto"><span class="ru">Уточнить дату</span><span class="es">Consultar disponibilidad</span> <span class="arr">↗</span></a>
     </div>
   </article>
   <div class="formats">
@@ -799,18 +813,18 @@ h1 .l,h1 .l *,h2 .l,h2 .l *,.steps-word,.steps-word *{text-shadow:none!important
 <section id="dj" aria-labelledby="dj-titulo">
 <h2 id="dj-titulo"><span class="es">Con <i>DJ</i></span><span class="ru">С <i>диджеем</i></span></h2>
 <div class="dj-grid"><div class="dj-pista">
-<video controls playsinline muted loop preload="none" poster="assets/dj/pista.jpg" src="assets/dj/pista.mp4" aria-label="DJ"></video>
+<video controls playsinline muted loop preload="none" poster="assets/dj/pista.jpg" src="assets/dj/pista.mp4?v=20261231" aria-label="DJ"></video>
 <button type="button" class="dj-sonido"><span class="es">Escuchar</span><span class="ru">Слушать</span></button></div>
 <div class="dj-fotos"><img class="dj-grande" src="assets/dj/cabina.jpg" loading="lazy" alt="DJ">
 <div class="dj-mini"><button type="button" aria-pressed="true" data-es="DJ en la mesa de mezclas" data-ru="Диджей за пультом"><img loading="lazy" src="assets/dj/cabina.jpg" alt="DJ en la mesa de mezclas"></button><button type="button" aria-pressed="false" data-es="Un corazón desde la cabina" data-ru="Сердце из диджейской кабины"><img loading="lazy" src="assets/dj/corazon.jpg" alt="Un corazón desde la cabina"></button><button type="button" aria-pressed="false" data-es="Tres artistas en la cabina" data-ru="Три артиста за пультом"><img loading="lazy" src="assets/dj/grupo.jpg" alt="Tres artistas en la cabina"></button></div></div></div></section>
 <section id="saxo">
 <h2><span class="es">Saxofón <i>en vivo</i></span><span class="ru">Живой <i>саксофон</i></span></h2>
-<div class="tomas"><figure><video controls playsinline muted preload="none" poster="assets/saxo/3.jpg" src="assets/saxo/3.mp4" aria-label="Sax · 01"></video><figcaption>01 / 06</figcaption></figure>
-<figure><video controls playsinline muted preload="none" poster="assets/saxo/5.jpg" src="assets/saxo/5.mp4" aria-label="Sax · 02"></video><figcaption>02 / 06</figcaption></figure>
-<figure><video controls playsinline muted preload="none" poster="assets/saxo/1.jpg" src="assets/saxo/1.mp4" aria-label="Sax · 03"></video><figcaption>03 / 06</figcaption></figure>
-<figure><video controls playsinline muted preload="none" poster="assets/saxo/6.jpg" src="assets/saxo/6.mp4" aria-label="Sax · 04"></video><figcaption>04 / 06</figcaption></figure>
-<figure><video controls playsinline muted preload="none" poster="assets/saxo/2.jpg" src="assets/saxo/2.mp4" aria-label="Sax · 05"></video><figcaption>05 / 06</figcaption></figure>
-<figure><video controls playsinline muted preload="none" poster="assets/saxo/4.jpg" src="assets/saxo/4.mp4" aria-label="Sax · 06"></video><figcaption>06 / 06</figcaption></figure>
+<div class="tomas"><figure><video controls playsinline muted preload="none" poster="assets/saxo/3.jpg" src="assets/saxo/3.mp4?v=20261231" aria-label="Sax · 01"></video><figcaption>01 / 06</figcaption></figure>
+<figure><video controls playsinline muted preload="none" poster="assets/saxo/5.jpg" src="assets/saxo/5.mp4?v=20261231" aria-label="Sax · 02"></video><figcaption>02 / 06</figcaption></figure>
+<figure><video controls playsinline muted preload="none" poster="assets/saxo/1.jpg" src="assets/saxo/1.mp4?v=20261231" aria-label="Sax · 03"></video><figcaption>03 / 06</figcaption></figure>
+<figure><video controls playsinline muted preload="none" poster="assets/saxo/6.jpg" src="assets/saxo/6.mp4?v=20261231" aria-label="Sax · 04"></video><figcaption>04 / 06</figcaption></figure>
+<figure><video controls playsinline muted preload="none" poster="assets/saxo/2.jpg" src="assets/saxo/2.mp4?v=20261231" aria-label="Sax · 05"></video><figcaption>05 / 06</figcaption></figure>
+<figure><video controls playsinline muted preload="none" poster="assets/saxo/4.jpg" src="assets/saxo/4.mp4?v=20261231" aria-label="Sax · 06"></video><figcaption>06 / 06</figcaption></figure>
 </div></section>
 <script>
 for(const v of document.querySelectorAll('#saxo video')){
@@ -908,12 +922,20 @@ for(const v of document.querySelectorAll('#saxo video')){
             <option value="course" data-ru="Курс «Спой на своём событии»" data-es="Curso «Canta en tu evento»">Курс «Спой на своём событии»</option>
             <option value="gift" data-ru="Сертификат «Твоя песня»" data-es="Certificado «Tu canción»">Сертификат «Твоя песня»</option>
           </select></label>
-        <label class="fld" for="f-date"><span><span class="ru">Дата события</span><span class="es">Fecha del evento</span></span><input id="f-date" type="date"></label>
+        <label class="fld" for="f-date"><span><span class="ru">Желаемая дата</span><span class="es">Fecha preferida</span></span><input id="f-date" type="date"></label>
+      </div>
+      <div id="occasion-field">
+        <label class="fld" for="f-occasion"><span><span class="ru">Тип мероприятия</span><span class="es">Tipo de evento</span></span>
+          <select id="f-occasion"><option value="" data-ru="Уточню позже" data-es="Por definir">Уточню позже</option></select>
+        </label>
       </div>
       <label class="fld" for="f-msg"><span><span class="ru">Комментарий</span><span class="es">Comentario</span></span><textarea id="f-msg"></textarea></label>
-      <button class="btn btn-deep" type="submit"><span class="ru">Отправить заявку</span><span class="es">Enviar solicitud</span> <span class="arr">↗</span></button>
-      <p class="legal"><span class="ru">Заявка откроется в мессенджере и уйдёт напрямую Юлии. Сайт не хранит ваши данные.</span><span class="es">La solicitud se abre en tu mensajería y llega directamente a Yulia. La web no guarda tus datos.</span></p>
-      <p class="sent" id="sent" hidden></p>
+      <div class="cta">
+        <button class="btn btn-deep" type="submit" value="telegram"><span class="ru">Открыть Telegram</span><span class="es">Abrir Telegram</span> <span class="arr">↗</span></button>
+        <button class="btn" type="submit" value="whatsapp"><span class="ru">Открыть WhatsApp</span><span class="es">Abrir WhatsApp</span> <span class="arr">↗</span></button>
+      </div>
+      <p class="legal"><span class="ru">Проверьте текст в чате и нажмите «Отправить». Сайт не сохраняет ваши данные.</span><span class="es">Revisa el texto en el chat y pulsa «Enviar». La web no guarda tus datos.</span></p>
+      <p class="sent" id="sent" role="status" hidden></p>
     </form>
   </div>
 </section>
@@ -958,20 +980,47 @@ for(const v of document.querySelectorAll('#saxo video')){
 <footer><span>Yulia Suárez © 2026</span><span><span class="ru">Визуальная режиссура · Emily de Level</span><span class="es">Dirección visual · Emily de Level</span></span></footer>
 </div>
 
-<script src="escenas.js" defer></script>
+<script src="escenas.js?v=20261231" defer></script>
 <script>
-// idioma
-function setLang(l){document.body.dataset.l=l;document.documentElement.lang=l;
-  document.querySelectorAll("#f-what option").forEach(o=>{o.textContent=o.dataset[l]||o.textContent});
-  document.querySelectorAll(".lang .chip").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.l===l)));
-  try{localStorage.setItem("jp-lang",l)}catch(e){}}
-document.querySelectorAll(".lang .chip").forEach(b=>b.addEventListener("click",()=>setLang(b.dataset.l)));
-let l0="es";try{l0=localStorage.getItem("jp-lang")||"es"}catch(e){}
-setLang(l0);
-
-// botones de clases rellenan el formulario
-document.querySelectorAll("[data-pick]").forEach(a=>a.addEventListener("click",()=>{document.getElementById("f-what").value=a.dataset.pick}));
-document.querySelectorAll('a[href="#eventos"].btn,a[href="#contacto"]:not([data-pick])').forEach(a=>a.addEventListener("click",()=>{document.getElementById("f-what").value="event"}));
+// Los botones de ocasión y el formulario comparten una sola selección.
+const solicitud = document.getElementById("f-what");
+const ocasion = document.getElementById("f-occasion");
+const tipos = document.querySelectorAll(".occ[data-occasion]");
+const aviso = document.getElementById("sent");
+function sincronizarSolicitud() {
+  const evento = solicitud.value === "event";
+  document.getElementById("occasion-field").hidden = !evento;
+  ocasion.disabled = !evento;
+  tipos.forEach(b => b.setAttribute("aria-pressed", String(evento && b.dataset.occasion === ocasion.value)));
+  aviso.hidden = true;
+}
+tipos.forEach(b => {
+  const opcion = new Option("", b.dataset.occasion);
+  for (const l of ["ru","es"]) opcion.dataset[l] = b.querySelector("." + l).textContent.trim();
+  ocasion.add(opcion);
+  b.addEventListener("click", () => {
+    solicitud.value = "event";
+    ocasion.value = b.getAttribute("aria-pressed") === "true" ? "" : b.dataset.occasion;
+    sincronizarSolicitud();
+  });
+});
+solicitud.addEventListener("change", sincronizarSolicitud);
+ocasion.addEventListener("change", sincronizarSolicitud);
+document.getElementById("book").addEventListener("input", () => { aviso.hidden = true; });
+window.addEventListener("pageshow", sincronizarSolicitud);
+document.querySelectorAll('a[href="#eventos"].btn').forEach(a => a.addEventListener("click", () => {
+  solicitud.value = "event";
+  sincronizarSolicitud();
+}));
+function setLang(l, guardar = false) {
+  document.body.dataset.l = document.documentElement.lang = l;
+  document.querySelectorAll("#book option[data-ru]").forEach(o => { o.textContent = o.dataset[l]; });
+  document.querySelectorAll(".lang .chip").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.l === l)));
+  sincronizarSolicitud();
+  if (guardar) try { localStorage.setItem("jp-language-choice", l); } catch {}
+}
+document.querySelectorAll(".lang .chip").forEach(b => b.addEventListener("click", () => setLang(b.dataset.l, true)));
+setLang(document.body.dataset.l);
 // ====== CONTACTO: rellenar aquí (sin @ ni +) y la web se actualiza sola ======
 const CONTACTO={telegram:"yulia_suares",whatsapp:"79264661703",telefono:""}; // p. ej. telegram:"yuliasuarez", whatsapp:"79991234567"
 (function(){const C=CONTACTO,set=(id,href,txt)=>{const d=document.getElementById(id),a=document.getElementById(id+"-a");a.href=href;a.textContent=txt;d.hidden=false};
@@ -981,12 +1030,21 @@ const CONTACTO={telegram:"yulia_suares",whatsapp:"79264661703",telefono:""}; // 
 document.getElementById("book").addEventListener("submit",e=>{e.preventDefault();
  const l=document.body.dataset.l==="ru"?"ru":"es",v=id=>document.getElementById(id).value.trim(),sel=document.getElementById("f-what");
  const L=l==="ru"?["Заявка с сайта","Имя","Контакт","Что нужно","Дата","Комментарий"]:["Solicitud desde la web","Nombre","Contacto","Qué necesito","Fecha","Comentario"];
- const txt=[L[0]+" · Yulia Suárez",L[1]+": "+v("f-name"),L[2]+": "+v("f-tel"),L[3]+": "+sel.options[sel.selectedIndex].textContent,v("f-date")?L[4]+": "+v("f-date"):"",v("f-msg")?L[5]+": "+v("f-msg"):""].filter(Boolean).join("\n");
+ const detalle = sel.value === "event" && ocasion.value ? " · " + ocasion.selectedOptions[0].textContent : "";
+ const txt=[L[0]+" · Yulia Suárez",L[1]+": "+v("f-name"),L[2]+": "+v("f-tel"),L[3]+": "+sel.options[sel.selectedIndex].textContent+detalle,v("f-date")?L[4]+": "+v("f-date"):"",v("f-msg")?L[5]+": "+v("f-msg"):""].filter(Boolean).join("\n");
  const out=document.getElementById("sent");out.hidden=false;
  if(!v("f-name")||!v("f-tel")){out.textContent=l==="ru"?"Пожалуйста, укажите имя и контакт.":"Escribe tu nombre y un contacto, por favor.";return}
- if(CONTACTO.whatsapp){window.open("https://wa.me/"+CONTACTO.whatsapp+"?text="+encodeURIComponent(txt),"_blank","noopener");out.textContent=l==="ru"?"Откроется WhatsApp с вашей заявкой — нажмите «Отправить».":"Se abre WhatsApp con tu solicitud: pulsa «Enviar».";return}
- if(CONTACTO.telegram){try{navigator.clipboard.writeText(txt)}catch(_){ }window.open("https://t.me/"+CONTACTO.telegram,"_blank","noopener");out.textContent=l==="ru"?"Текст заявки скопирован — вставьте его в чат Telegram.":"Texto copiado: pégalo en el chat de Telegram.";return}
- out.textContent=l==="ru"?"Контакты скоро появятся здесь.":"Los contactos estarán aquí muy pronto."});
+ const telegram = e.submitter?.value !== "whatsapp";
+ const destino = telegram ? CONTACTO.telegram : CONTACTO.whatsapp;
+ if (!destino) {
+   out.textContent = l === "ru" ? "Выберите другой мессенджер." : "Elige el otro canal de contacto.";
+   return;
+ }
+ const canal = telegram ? "Telegram" : "WhatsApp";
+ const base = telegram ? "https://t.me/" : "https://wa.me/";
+ window.open(base + destino + "?text=" + encodeURIComponent(txt), "_blank", "noopener,noreferrer");
+ out.textContent = l === "ru" ? "В " + canal + " нажмите «Отправить»." : "Pulsa «Enviar» en " + canal + ".";
+});
 
 // huecos: el archivo elegido se muestra en su sitio
 document.querySelectorAll(".up input").forEach(inp=>inp.addEventListener("change",()=>{
@@ -1002,10 +1060,6 @@ document.querySelectorAll(".up input").forEach(inp=>inp.addEventListener("change
   box.prepend(el);(box.closest(".reel,.ph")||box.closest(".hero")).classList.add("has-media");
 }));
 
-// tipos de evento: botones que se quedan hundidos al elegirlos
-document.querySelectorAll(".occ").forEach(b=>b.addEventListener("click",()=>{
-  b.setAttribute("aria-pressed",String(b.getAttribute("aria-pressed")!=="true"));
-  document.getElementById("f-what").value="event"}));
 
 // la solicitud flota y se inclina siguiendo el ratón
 (function(){

@@ -46,7 +46,10 @@
   function reservar(enlace){
     for(const panel of paneles)if(panel.open)panel.close();
     const formulario=document.getElementById('book');
-    document.getElementById('f-what').value=enlace.dataset.pick||'event';
+    const servicio=document.getElementById('f-what');
+    servicio.value=enlace.dataset.pick||'event';
+    if(enlace.dataset.occasion)document.getElementById('f-occasion').value=enlace.dataset.occasion;
+    servicio.dispatchEvent(new Event('change'));
     document.getElementById('sent').hidden=true;
     const destino=matchMedia('(max-width:860px)').matches ? formulario : document.getElementById('contacto');
     destino.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
