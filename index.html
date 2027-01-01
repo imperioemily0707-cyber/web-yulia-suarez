@@ -699,11 +699,29 @@ h1 .l,h1 .l *,h2 .l,h2 .l *,.steps-word,.steps-word *{text-shadow:none!important
 #boda p{margin:0;line-height:1.55}
 #boda .btn{justify-self:start}
 @media(max-width:820px){#boda{grid-template-columns:1fr}}
+#eventos .fmt .cotizar{position:relative;z-index:2;margin-top:auto;padding:14px 18px;max-width:100%}
+#eventos .fmt .cotizar:hover{color:var(--tinta)}
+#clases .acciones{gap:12px;flex-wrap:wrap}
+#clases .acciones .accion{flex:1 1 240px;min-width:0;text-align:center;justify-content:center}
+#artista .directos{display:grid;gap:12px;min-width:0}
+#artista .directos .btn{cursor:pointer;padding:14px 18px}
+#artista .directos .btn[aria-pressed=true]{color:var(--perla);background:var(--acc);border-color:var(--acc)}
+#artista audio{width:100%;min-width:0}
+#occasion-field:not([hidden]){display:grid;gap:12px}
+#book .two>*{min-width:0}
+#book select{min-width:0;max-width:100%;text-overflow:ellipsis}
+#saxo .consulta-saxo{font:500 15px/1.5 var(--display);margin-block:12px}
+#saxo .consulta-saxo a{color:inherit;text-underline-offset:4px}
+@media(max-width:540px){
+  #artista .directos .cta{display:grid;gap:8px}
+  #artista .directos .btn{justify-content:flex-start}
+  #book .two{grid-template-columns:minmax(0,1fr)}
+}
 </style>
 <link rel="stylesheet" href="escenas.css">
 <link rel="stylesheet" href="pancartas.css">
 <link rel="stylesheet" href="transparencias.css">
-<link rel="stylesheet" href="fabrica.css"><link rel="stylesheet" href="saxo.css"><link rel="stylesheet" href="sonido.css"><link rel="stylesheet" href="dj.css"><script defer src="dj.js?v=20261231"></script><script defer src="sonido.js?v=20261231"></script>
+<link rel="stylesheet" href="fabrica.css"><link rel="stylesheet" href="saxo.css"><link rel="stylesheet" href="sonido.css"><link rel="stylesheet" href="dj.css"><script defer src="dj.js?v=20261231"></script><script defer src="sonido.js?v=20261231b"></script>
 <link rel="stylesheet" href="assets/fuentes/tipos.css">
 <style>
 :root{--titular:"Playfair Display",var(--serif)}
@@ -712,7 +730,7 @@ h1 .l,h1 .l *,h2 .l,h2 .l *,.steps-word,.steps-word *{text-shadow:none!important
 #top h1 .l,section:not(#contacto) h2 :is(.l,em){font-weight:600;font-style:italic;letter-spacing:-.024em!important}
 @media(max-width:860px){#top .hero-in h1{font-size:clamp(37px,11vw,82px)}}
 @media(max-width:540px){#top #hero-media>img.media{object-position:24% top}}</style>
-<script defer src="fabrica.js?v=20261231"></script>
+<script defer src="fabrica.js?v=20261231b"></script>
 <script defer src="pancartas.js"></script>
 <body data-l="ru">
 <script>
@@ -754,7 +772,7 @@ h1 .l,h1 .l *,h2 .l,h2 .l *,.steps-word,.steps-word *{text-shadow:none!important
     <div class="cta">
       <a class="btn" href="#boda" id="escuchar-julia"><span aria-hidden="true">▶</span><span class="ru">Послушать Юлию</span><span class="es">Escuchar a Julia</span></a>
       <a class="btn btn-deep" href="#eventos"><span class="ru">Пригласить на событие</span><span class="es">Contratar para un evento</span> <span class="arr">↗</span></a>
-      <a class="btn" href="#clases"><span class="ru">Записаться на урок</span><span class="es">Reservar una clase</span></a>
+      <a class="btn" href="#contacto" data-pick="trial"><span class="ru">Пробный урок · 1 500 ₽</span><span class="es">Clase de prueba · 1.500 ₽</span></a>
     </div>
   </div>
 <div class="quick"><a href="#artista"><span class="num">01</span><b><span class="es">Artista</span><span class="ru">Артистка</span></b><small><span class="es">Voz · Repertorio</span><span class="ru">Голос · Репертуар</span></small></a><a href="#eventos"><span class="num">02</span><b><span class="es">Eventos</span><span class="ru">События</span></b><small><span class="es">Gala · Boda · DJ</span><span class="ru">Гала · Свадьба · DJ</span></small></a><a href="#danza"><span class="num">03</span><b><span class="es">Danza</span><span class="ru">Танцы</span></b><small><span class="es">Show · Coreografía</span><span class="ru">Шоу · Хореография</span></small></a><a href="#clases"><span class="num">04</span><b><span class="es">Clases</span><span class="ru">Уроки</span></b><small><span class="es">Técnica · Escena</span><span class="ru">Техника · Сцена</span></small></a></div>
@@ -780,7 +798,7 @@ h1 .l,h1 .l *,h2 .l,h2 .l *,.steps-word,.steps-word *{text-shadow:none!important
     <h2><span class="ru">С чего <span class="l">начать?</span></span><span class="es">¿Por dónde <span class="l">empiezo?</span></span></h2>
   </div>
   <p class="lede"><span class="es">Elige el punto de partida para tu noche o tu primera canción.</span><span class="ru">Выберите, с чего начать — с выступления на вашем вечере или с собственной песни.</span></p></div><div class="paths">
-    <a class="path" href="#eventos"><div class="orbit" aria-hidden="true"><svg viewBox="0 0 120 120"><ellipse cx="30" cy="94" rx="13" ry="9" transform="rotate(-22 30 94)"/><ellipse cx="84" cy="82" rx="13" ry="9" transform="rotate(-22 84 82)"/><path d="M42 89V24M96 77V12"/><path d="M42 24L96 12v11L42 35z"/></svg></div><span class="tag"><span class="ru">Для события</span><span class="es">Para un evento</span></span><h3><span class="ru">Хочу артистку на вечер</span><span class="es">Quiero una cantante</span></h3><p><span class="ru">Живой вокал на гала, свадьбе или корпоративе. Соло, с диджеем или с танцевальным шоу.</span><span class="es">Voz en vivo para gala, boda o fiesta de empresa. Sola, con DJ o con espectáculo de baile.</span></p><span class="go"><span class="ru">Форматы и цены ↗</span><span class="es">Formatos y precios ↗</span></span></a>
+    <a class="path" href="#eventos"><div class="orbit" aria-hidden="true"><svg viewBox="0 0 120 120"><ellipse cx="30" cy="94" rx="13" ry="9" transform="rotate(-22 30 94)"/><ellipse cx="84" cy="82" rx="13" ry="9" transform="rotate(-22 84 82)"/><path d="M42 89V24M96 77V12"/><path d="M42 24L96 12v11L42 35z"/></svg></div><span class="tag"><span class="ru">Для события</span><span class="es">Para un evento</span></span><h3><span class="ru">Хочу артистку на вечер</span><span class="es">Quiero una cantante</span></h3><p><span class="ru">Живой вокал на гала, свадьбе или корпоративе. Соло, с диджеем или с танцевальным шоу.</span><span class="es">Voz en vivo para gala, boda o fiesta de empresa. Sola, con DJ o con espectáculo de baile.</span></p><span class="go"><span class="ru">Форматы и условия ↗</span><span class="es">Formatos y condiciones ↗</span></span></a>
     <a class="path top" href="#agenda"><div class="eq-mini" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="tag"><span class="ru">Обучение</span><span class="es">Aprender</span></span><h3><span class="ru">Хочу научиться петь</span><span class="es">Quiero aprender a cantar</span></h3><p><span class="ru">Постановка голоса, дыхание, работа с песней. Офлайн в Москве или онлайн.</span><span class="es">Técnica vocal, respiración y trabajo de canción. En Moscú u online.</span></p><span class="go"><span class="ru">Уроки и цены ↗</span><span class="es">Clases y precios ↗</span></span></a>
     <a class="path" href="#contacto" data-pick="course"><div class="orbit" aria-hidden="true"><svg viewBox="0 0 120 120"><ellipse cx="30" cy="94" rx="13" ry="9" transform="rotate(-22 30 94)"/><ellipse cx="84" cy="82" rx="13" ry="9" transform="rotate(-22 84 82)"/><path d="M42 89V24M96 77V12"/><path d="M42 24L96 12v11L42 35z"/></svg></div><span class="tag"><span class="ru">Курс</span><span class="es">Curso</span></span><h3><span class="ru">Хочу спеть на своём празднике</span><span class="es">Quiero cantar en mi fiesta</span></h3><p><span class="ru">Курс «Спой на своём событии»: одна песня, пять уроков, ваш выход.</span><span class="es">Curso «Canta en tu evento»: una canción, cinco clases, tu momento.</span></p><span class="go"><span class="ru">Подробнее ↗</span><span class="es">Ver más ↗</span></span></a>
   </div>
@@ -804,10 +822,11 @@ h1 .l,h1 .l *,h2 .l,h2 .l *,.steps-word,.steps-word *{text-shadow:none!important
     </div>
   </article>
   <div class="formats">
-    <div class="fmt"><div class="orbit" aria-hidden="true"><svg viewBox="0 0 120 120"><ellipse cx="30" cy="94" rx="13" ry="9" transform="rotate(-22 30 94)"/><ellipse cx="84" cy="82" rx="13" ry="9" transform="rotate(-22 84 82)"/><path d="M42 89V24M96 77V12"/><path d="M42 24L96 12v11L42 35z"/></svg></div><span class="tag"><span class="ru">Формат 1</span><span class="es">Formato 1</span></span><span class="orden">01</span><h3><span class="ru">Соло</span><span class="es">Sola</span></h3><ul><li><span class="ru">Живой вокал под минус</span><span class="es">Voz en vivo con pistas</span></li><li><span class="ru">2–3 сета по 40 минут</span><span class="es">2–3 sets de 40 minutos</span></li><li><span class="ru">Свой микрофон</span><span class="es">Micrófono propio</span></li></ul><div class="price"><span class="ru">по запросу</span><span class="es">a consultar</span> <small><span class="ru">зависит от даты и площадки</span><span class="es">según fecha y lugar</span></small></div><a href="#artista" class="abrir-formato mas"><span class="es">Ver repertorio</span><span class="ru">Репертуар</span> ↗</a></div>
-    <div class="fmt top"><div class="eq-mini" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="badge"><span class="ru">Чаще всего</span><span class="es">El más pedido</span></span><span class="orden">02</span><h3><span class="ru">С DJ</span><span class="es">Con DJ</span></h3><ul><li><span class="ru">Вокал + DJ-сет между выходами</span><span class="es">Voz + DJ entre actuaciones</span></li><li><span class="ru">3 сета по 40 минут</span><span class="es">3 sets de 40 minutos</span></li><li><span class="ru">Музыка весь вечер</span><span class="es">Música toda la noche</span></li></ul><div class="price"><span class="ru">по запросу</span><span class="es">a consultar</span> <small><span class="ru">зависит от даты и площадки</span><span class="es">según fecha y lugar</span></small></div><a href="#dj" class="dj-ver"><span class="es">Vídeo y fotos</span><span class="ru">Видео и фото</span> ↓</a><a href="#tecnica" class="abrir-formato mas"><span class="es">Ver detalles</span><span class="ru">Подробнее</span> ↗</a></div>
-    <div class="fmt"><div class="orbit" aria-hidden="true"><svg viewBox="0 0 120 120"><ellipse cx="30" cy="94" rx="13" ry="9" transform="rotate(-22 30 94)"/><ellipse cx="84" cy="82" rx="13" ry="9" transform="rotate(-22 84 82)"/><path d="M42 89V24M96 77V12"/><path d="M42 24L96 12v11L42 35z"/></svg></div><span class="tag"><span class="ru">Формат 3</span><span class="es">Formato 3</span></span><span class="orden">03</span><h3><span class="ru">Вокал и танцы</span><span class="es">Voz y baile</span></h3><ul><li><span class="ru">Живой вокал и танцевальные номера</span><span class="es">Voz en directo y coreografías</span></li><li><span class="ru">Программа под событие</span><span class="es">Programa a medida</span></li></ul><div class="price"><span class="ru">по запросу</span><span class="es">a consultar</span></div><a href="#danza" class="abrir-formato ir-danza"><span class="es">Danza oriental</span><span class="ru">Восточные танцы</span> ↗</a></div>
+    <div class="fmt"><div class="orbit" aria-hidden="true"><svg viewBox="0 0 120 120"><ellipse cx="30" cy="94" rx="13" ry="9" transform="rotate(-22 30 94)"/><ellipse cx="84" cy="82" rx="13" ry="9" transform="rotate(-22 84 82)"/><path d="M42 89V24M96 77V12"/><path d="M42 24L96 12v11L42 35z"/></svg></div><span class="tag"><span class="ru">Формат 1</span><span class="es">Formato 1</span></span><span class="orden">01</span><h3><span class="ru">Соло</span><span class="es">Sola</span></h3><ul><li><span class="ru">Живой вокал под минус</span><span class="es">Voz en vivo con pistas</span></li><li><span class="ru">2–3 сета по 40 минут</span><span class="es">2–3 sets de 40 minutos</span></li><li><span class="ru">Свой микрофон</span><span class="es">Micrófono propio</span></li></ul><div class="price"><span class="ru">по запросу</span><span class="es">a consultar</span> <small><span class="ru">зависит от даты и площадки</span><span class="es">según fecha y lugar</span></small></div><a href="#artista" class="abrir-formato mas"><span class="es">Ver repertorio</span><span class="ru">Репертуар</span> ↗</a><a class="btn cotizar" href="#contacto" data-format="solo"><span class="ru">Узнать стоимость</span><span class="es">Pedir presupuesto</span> <span aria-hidden="true">↗</span></a></div>
+    <div class="fmt top"><div class="eq-mini" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="badge"><span class="ru">Чаще всего</span><span class="es">El más pedido</span></span><span class="orden">02</span><h3><span class="ru">С DJ</span><span class="es">Con DJ</span></h3><ul><li><span class="ru">Вокал + DJ-сет между выходами</span><span class="es">Voz + DJ entre actuaciones</span></li><li><span class="ru">3 сета по 40 минут</span><span class="es">3 sets de 40 minutos</span></li><li><span class="ru">Музыка весь вечер</span><span class="es">Música toda la noche</span></li></ul><div class="price"><span class="ru">по запросу</span><span class="es">a consultar</span> <small><span class="ru">зависит от даты и площадки</span><span class="es">según fecha y lugar</span></small></div><a href="#dj" class="dj-ver"><span class="es">Vídeo y fotos</span><span class="ru">Видео и фото</span> ↓</a><a href="#tecnica" class="abrir-formato mas"><span class="es">Ver detalles</span><span class="ru">Подробнее</span> ↗</a><a class="btn cotizar" href="#contacto" data-format="dj"><span class="ru">Узнать стоимость</span><span class="es">Pedir presupuesto</span> <span aria-hidden="true">↗</span></a></div>
+    <div class="fmt"><div class="orbit" aria-hidden="true"><svg viewBox="0 0 120 120"><ellipse cx="30" cy="94" rx="13" ry="9" transform="rotate(-22 30 94)"/><ellipse cx="84" cy="82" rx="13" ry="9" transform="rotate(-22 84 82)"/><path d="M42 89V24M96 77V12"/><path d="M42 24L96 12v11L42 35z"/></svg></div><span class="tag"><span class="ru">Формат 3</span><span class="es">Formato 3</span></span><span class="orden">03</span><h3><span class="ru">Вокал и танцы</span><span class="es">Voz y baile</span></h3><ul><li><span class="ru">Живой вокал и танцевальные номера</span><span class="es">Voz en directo y coreografías</span></li><li><span class="ru">Программа под событие</span><span class="es">Programa a medida</span></li></ul><div class="price"><span class="ru">по запросу</span><span class="es">a consultar</span></div><a href="#danza" class="abrir-formato ir-danza"><span class="es">Danza oriental</span><span class="ru">Восточные танцы</span> ↗</a><a class="btn cotizar" href="#contacto" data-format="dance"><span class="ru">Узнать стоимость</span><span class="es">Pedir presupuesto</span> <span aria-hidden="true">↗</span></a></div>
   </div>
+  <p class="lede"><span class="ru">Стоимость зависит от даты, площадки и программы. Укажите город, место и желаемую продолжительность выступления. Сначала Юлия подтвердит, свободна ли дата, и согласует с вами стоимость. Дата закрепляется после предоплаты.</span><span class="es">Para pedir presupuesto, indica la fecha, la ciudad, el lugar y la duración de la actuación. Julia te confirmará la disponibilidad y el precio según el programa. La fecha se reserva con un adelanto.</span></p>
   </section>
 </div>
 <section id="dj" aria-labelledby="dj-titulo">
@@ -819,6 +838,7 @@ h1 .l,h1 .l *,h2 .l,h2 .l *,.steps-word,.steps-word *{text-shadow:none!important
 <div class="dj-mini"><button type="button" aria-pressed="true" data-es="DJ en la mesa de mezclas" data-ru="Диджей за пультом"><img loading="lazy" src="assets/dj/cabina.jpg" alt="DJ en la mesa de mezclas"></button><button type="button" aria-pressed="false" data-es="Un corazón desde la cabina" data-ru="Сердце из диджейской кабины"><img loading="lazy" src="assets/dj/corazon.jpg" alt="Un corazón desde la cabina"></button><button type="button" aria-pressed="false" data-es="Tres artistas en la cabina" data-ru="Три артиста за пультом"><img loading="lazy" src="assets/dj/grupo.jpg" alt="Tres artistas en la cabina"></button></div></div></div></section>
 <section id="saxo">
 <h2><span class="es">Saxofón <i>en vivo</i></span><span class="ru">Живой <i>саксофон</i></span></h2>
+<p class="consulta-saxo"><a href="#contacto" data-format="sax"><span class="ru">Уточнить стоимость и доступность саксофониста</span><span class="es">Consultar disponibilidad y precio del saxofonista</span> ↗</a></p>
 <div class="tomas"><figure><video controls playsinline muted preload="none" poster="assets/saxo/3.jpg" src="assets/saxo/3.mp4?v=20261231" aria-label="Sax · 01"></video><figcaption>01 / 06</figcaption></figure>
 <figure><video controls playsinline muted preload="none" poster="assets/saxo/5.jpg" src="assets/saxo/5.mp4?v=20261231" aria-label="Sax · 02"></video><figcaption>02 / 06</figcaption></figure>
 <figure><video controls playsinline muted preload="none" poster="assets/saxo/1.jpg" src="assets/saxo/1.mp4?v=20261231" aria-label="Sax · 03"></video><figcaption>03 / 06</figcaption></figure>
@@ -851,7 +871,7 @@ for(const v of document.querySelectorAll('#saxo video')){
     <div><span class="num">05</span><b><span class="ru">Выход</span><span class="es">Tu momento</span></b><p><span class="ru">Поёте на своём празднике.</span><span class="es">Cantas en tu fiesta.</span></p></div>
   </div>
   </div>
-  <div class="acciones"><a class="accion " href="#contacto" data-pick="course"><span class="es">Hablar de mi proyecto</span><span class="ru">Обсудить проект</span> <span aria-hidden="true">↗</span></a></div></section>
+  <div class="acciones"><a class="accion" href="#contacto" data-pick="trial"><span class="ru">Пробный урок · 1 500 ₽</span><span class="es">Clase de prueba · 1.500 ₽</span> <span aria-hidden="true">↗</span></a><a class="accion " href="#contacto" data-pick="course"><span class="es">Consultar el curso</span><span class="ru">Узнать о курсе</span> <span aria-hidden="true">↗</span></a></div></section>
 <div class="wrap">
 <section id="fotos" aria-labelledby="titulo-fotos">
   <div class="contorno" aria-hidden="true">SUÁREZ</div>
@@ -882,15 +902,15 @@ for(const v of document.querySelectorAll('#saxo video')){
 <section id="danza" class="escena" aria-labelledby="nombre-danza">
   <div class="plano"><video id="velos" muted loop playsinline preload="none" poster="assets/danza/vaqueras.jpg" aria-hidden="true" src="assets/danza/vaqueras.mp4"></video></div>
   <div class="head-row"><h2 id="nombre-danza"><span class="es">Danza<br><em>oriental</em></span><span class="ru">Восточные<br><em>танцы</em></span></h2>
-      <p class="lede"><span class="es">Elige el formato de baile para tu evento y descubre a las artistas en escena.</span><span class="ru">Выберите формат танцевального шоу и посмотрите, как артистки выступают на сцене.</span></p></div><div class="muestras"><button class="muestra" data-serie="clips" data-indice="0" aria-haspopup="dialog"><span class="tag">01</span><b><span class="es">Vídeos del show</span><span class="ru">Видео шоу</span></b><i aria-hidden="true">↗</i></button><button class="muestra" data-serie="danza" data-indice="0" aria-haspopup="dialog"><span class="tag">02</span><b><span class="es">Fotos en escena</span><span class="ru">Фото со сцены</span></b><i aria-hidden="true">↗</i></button><button class="muestra" data-serie="clips" data-indice="6" aria-haspopup="dialog"><span class="tag">03</span><b><span class="es">Coreografía en grupo</span><span class="ru">Групповой танец</span></b><i aria-hidden="true">↗</i></button></div><div class="acciones"><a class="accion " href="#contacto" data-pick="event"><span class="es">Elegir un formato de show</span><span class="ru">Подобрать формат шоу</span> <span aria-hidden="true">↗</span></a></div><button class="control-fondo" type="button" aria-controls="velos" aria-label="Reproducir fondo"><span aria-hidden="true">▷</span></button>
+      <p class="lede"><span class="es">Elige el formato de baile para tu evento y descubre a las artistas en escena.</span><span class="ru">Выберите формат танцевального шоу и посмотрите, как артистки выступают на сцене.</span></p></div><div class="muestras"><button class="muestra" data-serie="clips" data-indice="0" aria-haspopup="dialog"><span class="tag">01</span><b><span class="es">Vídeos del show</span><span class="ru">Видео шоу</span></b><i aria-hidden="true">↗</i></button><button class="muestra" data-serie="danza" data-indice="0" aria-haspopup="dialog"><span class="tag">02</span><b><span class="es">Fotos en escena</span><span class="ru">Фото со сцены</span></b><i aria-hidden="true">↗</i></button><button class="muestra" data-serie="clips" data-indice="6" aria-haspopup="dialog"><span class="tag">03</span><b><span class="es">Coreografía en grupo</span><span class="ru">Групповой танец</span></b><i aria-hidden="true">↗</i></button></div><div class="acciones"><a class="accion " href="#contacto" data-pick="event" data-format="dance"><span class="es">Elegir un formato de show</span><span class="ru">Подобрать формат шоу</span> <span aria-hidden="true">↗</span></a></div><button class="control-fondo" type="button" aria-controls="velos" aria-label="Reproducir fondo"><span aria-hidden="true">▷</span></button>
   
 </section>
 <div class="wrap">
-<section id="agenda"><div class="head-row"><h2><span class="es">Próximas <span class="l">clases</span></span><span class="ru">Ближайшие <span class="l">занятия</span></span></h2><p class="lede"><span class="es">Elige tu clase y acordamos la fecha. También puedes consultar por el bono regalo.</span><span class="ru">Выберите занятие, и мы согласуем дату. Также можно узнать о подарочном сертификате.</span></p></div><div class="prices">
+<section id="agenda"><div class="head-row"><h2><span class="es">Clases y <span class="l">precios</span></span><span class="ru">Уроки и <span class="l">цены</span></span></h2><p class="lede"><span class="es">Elige tu clase y acordamos la fecha. También puedes consultar por el bono regalo.</span><span class="ru">Выберите занятие, и мы согласуем дату. Также можно узнать о подарочном сертификате.</span></p></div><div class="prices">
     <div class="prow"><div><b><span class="ru">Пробный урок</span><span class="es">Clase de prueba</span></b><p><span class="ru">45 минут · знакомство с голосом</span><span class="es">45 minutos · conocer tu voz</span></p></div><div class="price">1 500 ₽</div><a class="book-word" href="#contacto" data-pick="trial"><span class="ru">Записаться</span><span class="es">Reservar</span></a></div>
     <div class="prow"><div><b><span class="ru">Индивидуальный урок</span><span class="es">Clase individual</span></b><p><span class="ru">60 минут · офлайн или онлайн</span><span class="es">60 minutos · presencial u online</span></p></div><div class="price">3 000 ₽</div><a class="book-word" href="#contacto" data-pick="lesson"><span class="ru">Записаться</span><span class="es">Reservar</span></a></div>
     <div class="prow hit"><div><b><span class="ru">Курс «Спой на своём событии»</span><span class="es">Curso «Canta en tu evento»</span></b><p><span class="ru">5 уроков · одна песня · ваш выход</span><span class="es">5 clases · una canción · tu momento</span></p></div><div class="price">13 500 ₽</div><a class="book-word" href="#contacto" data-pick="course"><span class="ru">Хочу курс</span><span class="es">Quiero el curso</span></a></div>
-    <div class="prow"><div><b><span class="ru">Сертификат «Твоя песня»</span><span class="es">Certificado «Tu canción»</span></b><p><span class="ru">Подарок: уроки, запись песни и видео</span><span class="es">Regalo: clases, grabación y video</span></p></div><div class="price"><span class="ru">скоро</span><span class="es">pronto</span></div><a class="book-word" href="#contacto" data-pick="gift"><span class="ru">Узнать</span><span class="es">Saber más</span></a></div>
+    <div class="prow"><div><b><span class="ru">Сертификат «Твоя песня»</span><span class="es">Certificado «Tu canción»</span></b><p><span class="ru">Подарок: уроки, запись песни и видео</span><span class="es">Regalo: clases, grabación y video</span></p></div><div class="price"><span class="ru">по запросу</span><span class="es">consultar</span></div><a class="book-word" href="#contacto" data-pick="gift"><span class="ru">Уточнить условия</span><span class="es">Consultar condiciones</span></a></div>
   </div>
 </section>
 <section id="contacto">
@@ -920,14 +940,29 @@ for(const v of document.querySelectorAll('#saxo video')){
             <option value="trial" data-ru="Пробный урок" data-es="Clase de prueba">Пробный урок</option>
             <option value="lesson" data-ru="Урок вокала" data-es="Clase de canto">Урок вокала</option>
             <option value="course" data-ru="Курс «Спой на своём событии»" data-es="Curso «Canta en tu evento»">Курс «Спой на своём событии»</option>
-            <option value="gift" data-ru="Сертификат «Твоя песня»" data-es="Certificado «Tu canción»">Сертификат «Твоя песня»</option>
+            <option value="gift" data-ru="Подарочный сертификат" data-es="Certificado de regalo">Подарочный сертификат</option>
           </select></label>
         <label class="fld" for="f-date"><span><span class="ru">Желаемая дата</span><span class="es">Fecha preferida</span></span><input id="f-date" type="date"></label>
       </div>
+      <p class="legal" id="detalle-trial" hidden><span class="ru">Пробный урок · 45 минут · 1 500 ₽</span><span class="es">Clase de prueba · 45 minutos · 1.500 ₽</span></p>
+      <p class="legal" id="detalle-gift" hidden><span class="ru">Хочу узнать, можно ли сейчас приобрести сертификат «Твоя песня» и сколько он стоит.</span><span class="es">Quisiera saber si ya se puede comprar el certificado «Tu canción» y cuánto cuesta.</span></p>
       <div id="occasion-field">
-        <label class="fld" for="f-occasion"><span><span class="ru">Тип мероприятия</span><span class="es">Tipo de evento</span></span>
-          <select id="f-occasion"><option value="" data-ru="Уточню позже" data-es="Por definir">Уточню позже</option></select>
-        </label>
+        <div class="two">
+          <label class="fld" for="f-occasion"><span><span class="ru">Тип мероприятия</span><span class="es">Tipo de evento</span></span>
+            <select id="f-occasion"><option value="" data-ru="Уточню позже" data-es="Por definir">Уточню позже</option></select>
+          </label>
+          <label class="fld" for="f-format"><span><span class="ru">Формат выступления</span><span class="es">Formato de actuación</span></span>
+            <select id="f-format">
+              <option value="" data-ru="Нужен совет" data-es="Por definir">Нужен совет</option>
+              <option value="solo" data-ru="Вокал соло" data-es="Julia sola">Вокал соло</option>
+              <option value="dj" data-ru="Вокал и DJ" data-es="Voz y DJ">Вокал и DJ</option>
+              <option value="dance" data-ru="Вокал и танцы" data-es="Voz y baile">Вокал и танцы</option>
+              <option value="sax" data-ru="Саксофон" data-es="Saxofón">Саксофон</option>
+            </select>
+          </label>
+        </div>
+        <label class="fld" for="f-venue"><span><span class="ru">Город и площадка</span><span class="es">Ciudad y lugar del evento</span></span><input id="f-venue" type="text" maxlength="160"></label>
+        <label class="fld" for="f-duration"><span><span class="ru">Желаемая продолжительность выступления</span><span class="es">Duración deseada de la actuación</span></span><input id="f-duration" type="text" maxlength="60"></label>
       </div>
       <label class="fld" for="f-msg"><span><span class="ru">Комментарий</span><span class="es">Comentario</span></span><textarea id="f-msg"></textarea></label>
       <div class="cta">
@@ -947,7 +982,17 @@ for(const v of document.querySelectorAll('#saxo video')){
       <span class="eyebrow"><span class="ru">Артистка</span><span class="es">Artista</span></span>
       <h2><span class="ru">Репертуар <span class="l">вживую</span></span><span class="es">Repertorio <span class="l">en vivo</span></span></h2>
     </div>
-    <p class="lede"><span class="ru">Только живой голос, без фонограммы. Программа подбирается под ваш вечер.</span><span class="es">Solo voz en vivo, sin playback. El repertorio se adapta a tu noche.</span></p>
+    <p class="lede"><span class="ru">Юлия поёт вживую. Программу можно подобрать под ваш вечер.</span><span class="es">Julia canta en directo. El repertorio se adapta a tu evento.</span></p>
+  </div>
+  <div class="directos">
+    <span class="eyebrow"><span class="ru">Фрагменты выступлений</span><span class="es">Fragmentos de actuaciones</span></span>
+    <div class="cta">
+      <button class="btn" type="button" data-muestra="boda" aria-pressed="false" aria-controls="reproductor"><span aria-hidden="true">▶</span><span class="ru">Юлия и невеста</span><span class="es">Julia y la novia</span></button>
+      <button class="btn" type="button" data-muestra="dj" aria-pressed="false" aria-controls="reproductor"><span aria-hidden="true">▶</span><span class="ru">DJ-сет</span><span class="es">Sesión de DJ</span></button>
+      <button class="btn" type="button" data-muestra="saxo" aria-pressed="false" aria-controls="reproductor"><span aria-hidden="true">▶</span><span class="ru">Саксофон</span><span class="es">Saxofón</span></button>
+    </div>
+    <audio id="reproductor" controls preload="none" hidden></audio>
+    <p id="aviso-muestra" role="status" hidden><span class="ru">Не удалось запустить запись. Нажмите кнопку воспроизведения ещё раз.</span><span class="es">No se pudo iniciar el audio. Pulsa de nuevo para reproducirlo.</span></p>
   </div>
   <div class="rep">
     <div><b><span class="ru">Гала</span><span class="es">Gala</span></b><p><span class="ru">Баллады и джазовая классика для ужина и торжественных выходов.</span><span class="es">Baladas y clásicos de jazz para la cena y las entradas.</span></p></div>
@@ -955,12 +1000,13 @@ for(const v of document.querySelectorAll('#saxo video')){
     <div><b>Latino</b><p><span class="ru">Бачата, сальса, латинская поп-музыка на испанском.</span><span class="es">Bachata, salsa y pop latino en español.</span></p></div>
     <div><b><span class="ru">Русская</span><span class="es">Ruso</span></b><p><span class="ru">Романсы и любимые русские хиты.</span><span class="es">Romances y éxitos rusos conocidos.</span></p></div>
   </div>
+  <div class="cta"><a class="btn btn-deep" href="#contacto"><span class="ru">Обсудить репертуар</span><span class="es">Consultar el repertorio</span> ↗</a></div>
 </section></dialog><dialog id="tecnica" class="panel"><button type="button" class="cerrar-panel" autofocus>×</button><h3><span class="es">Tu evento</span><span class="ru">Ваше событие</span></h3><div class="rider">
     <div><b><span class="ru">Звук</span><span class="es">Sonido</span></b><span class="ru">Радиомикрофон, монитор, вход для минусовки.</span><span class="es">Micrófono inalámbrico, monitor y entrada para pistas.</span></div>
     <div><b><span class="ru">Гримёрка</span><span class="es">Camerino</span></b><span class="ru">Отдельное помещение с зеркалом.</span><span class="es">Sala aparte con espejo.</span></div>
     <div><b><span class="ru">Бронирование</span><span class="es">Reserva</span></b><span class="ru">Предоплата фиксирует дату.</span><span class="es">Un adelanto fija la fecha.</span></div>
   </div>
-  <div class="cta"><a class="btn btn-deep btn-fechas" href="#contacto"><span class="ru">Узнать свободные даты</span><span class="es">Ver fechas libres</span> <span class="arr">↗</span></a></div>
+  <div class="cta"><a class="btn btn-deep btn-fechas" href="#contacto" data-format="dj"><span class="ru">Уточнить дату и стоимость</span><span class="es">Consultar fecha y precio</span> <span class="arr">↗</span></a></div>
 </dialog>
 <dialog id="visor" aria-labelledby="nombre-visor">
   <div class="visor-marco">
@@ -989,8 +1035,9 @@ const tipos = document.querySelectorAll(".occ[data-occasion]");
 const aviso = document.getElementById("sent");
 function sincronizarSolicitud() {
   const evento = solicitud.value === "event";
+  for (const tipo of ["trial","gift"]) document.getElementById("detalle-" + tipo).hidden = solicitud.value !== tipo;
   document.getElementById("occasion-field").hidden = !evento;
-  ocasion.disabled = !evento;
+  document.querySelectorAll("#occasion-field select, #occasion-field input").forEach(campo => { campo.disabled = !evento; });
   tipos.forEach(b => b.setAttribute("aria-pressed", String(evento && b.dataset.occasion === ocasion.value)));
   aviso.hidden = true;
 }
@@ -1031,7 +1078,16 @@ document.getElementById("book").addEventListener("submit",e=>{e.preventDefault()
  const l=document.body.dataset.l==="ru"?"ru":"es",v=id=>document.getElementById(id).value.trim(),sel=document.getElementById("f-what");
  const L=l==="ru"?["Заявка с сайта","Имя","Контакт","Что нужно","Дата","Комментарий"]:["Solicitud desde la web","Nombre","Contacto","Qué necesito","Fecha","Comentario"];
  const detalle = sel.value === "event" && ocasion.value ? " · " + ocasion.selectedOptions[0].textContent : "";
- const txt=[L[0]+" · Yulia Suárez",L[1]+": "+v("f-name"),L[2]+": "+v("f-tel"),L[3]+": "+sel.options[sel.selectedIndex].textContent+detalle,v("f-date")?L[4]+": "+v("f-date"):"",v("f-msg")?L[5]+": "+v("f-msg"):""].filter(Boolean).join("\n");
+ const extra = document.querySelector("#detalle-" + sel.value + " ." + l)?.textContent;
+ const consulta = sel.value === "trial" ? extra : sel.selectedOptions[0].textContent + (extra ? "\n" + extra : "");
+ const formato = document.getElementById("f-format");
+ const datosEvento = sel.value === "event" ? [
+   l === "ru" ? "Прошу уточнить стоимость и доступность." : "Quisiera consultar disponibilidad y presupuesto.",
+   formato.value ? (l === "ru" ? "Формат" : "Formato") + ": " + formato.selectedOptions[0].textContent : "",
+   v("f-venue") ? (l === "ru" ? "Место" : "Lugar") + ": " + v("f-venue") : "",
+   v("f-duration") ? (l === "ru" ? "Продолжительность" : "Duración") + ": " + v("f-duration") : ""
+ ] : [];
+ const txt=[L[0]+" · Yulia Suárez",L[1]+": "+v("f-name"),L[2]+": "+v("f-tel"),L[3]+": "+consulta+detalle,...datosEvento,v("f-date")?L[4]+": "+v("f-date"):"",v("f-msg")?L[5]+": "+v("f-msg"):""].filter(Boolean).join("\n");
  const out=document.getElementById("sent");out.hidden=false;
  if(!v("f-name")||!v("f-tel")){out.textContent=l==="ru"?"Пожалуйста, укажите имя и контакт.":"Escribe tu nombre y un contacto, por favor.";return}
  const telegram = e.submitter?.value !== "whatsapp";

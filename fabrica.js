@@ -49,6 +49,7 @@
     const servicio=document.getElementById('f-what');
     servicio.value=enlace.dataset.pick||'event';
     if(enlace.dataset.occasion)document.getElementById('f-occasion').value=enlace.dataset.occasion;
+    if(enlace.dataset.format)document.getElementById('f-format').value=enlace.dataset.format;
     servicio.dispatchEvent(new Event('change'));
     document.getElementById('sent').hidden=true;
     const destino=matchMedia('(max-width:860px)').matches ? formulario : document.getElementById('contacto');
